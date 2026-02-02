@@ -1,0 +1,27 @@
+<?php
+
+return [
+    /**
+     * The base URL of your Chatwoot instance.
+     * Example: https://app.chatwoot.com
+     */
+    'base_url' => env('CHATWOOT_BASE_URL', 'https://app.chatwoot.com'),
+
+    /**
+     * The API access token for Chatwoot.
+     * This can be found in your Chatwoot profile settings.
+     */
+    'api_token' => env('CHATWOOT_API_TOKEN'),
+
+    /**
+     * The API prefix for the bridged routes.
+     * Example: 'chatwoot' will make routes available at /chatwoot/api/v1/...
+     */
+    'prefix' => env('CHATWOOT_PREFIX', 'chatwoot'),
+
+    /**
+     * Configuration source: 'env' or 'database'.
+     * If 'database', the package will look for settings in the 'chatwoot_configs' table.
+     */
+    'config_source' => env('CHATWOOT_CONFIG_SOURCE', 'env'),
+];

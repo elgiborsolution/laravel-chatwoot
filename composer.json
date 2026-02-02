@@ -1,0 +1,40 @@
+{
+  "name": "elgibor-solution/laravel-chatwoot",
+  "description": "Laravel API bridge to chatwoot engine with matching paths and responses.",
+  "type": "library",
+  "license": "MIT",
+  "authors": [
+    {
+      "name": "ESolution Team",
+      "email": "team@elgibor-solution.com"
+    }
+  ],
+  "require": {
+    "php": "^8.1",
+    "illuminate/support": "^10.0|^11.0",
+    "illuminate/http": "^10.0|^11.0"
+  },
+  "require-dev": {
+    "orchestra/testbench": "^8.0|^9.0",
+    "phpunit/phpunit": "^10.0|^11.0"
+  },
+  "autoload": {
+    "psr-4": {
+      "ESolution\\Chatwoot\\": "src/"
+    }
+  },
+  "autoload-dev": {
+    "psr-4": {
+      "ESolution\\Chatwoot\\Tests\\": "tests/"
+    }
+  },
+  "extra": {
+    "laravel": {
+      "providers": [
+        "ESolution\\Chatwoot\\ChatwootServiceProvider"
+      ]
+    }
+  },
+  "minimum-stability": "stable",
+  "prefer-stable": true
+}

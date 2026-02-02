@@ -1,0 +1,5014 @@
+{
+  "info": {
+    "name": "Chatwoot Full API Documentation (Bridged)",
+    "description": "Full documentation for Chatwoot API bridged through Laravel.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "Account",
+      "item": [
+        {
+          "name": "Get account details",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/{{prefix}}/api/v1/accounts/{id}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "{{prefix}}",
+                "api",
+                "v1",
+                "accounts",
+                "{id}"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Update account",
+          "request": {
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/{{prefix}}/api/v1/accounts/{id}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "{{prefix}}",
+                "api",
+                "v1",
+                "accounts",
+                "{id}"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"string\",\n  \"locale\": \"string\",\n  \"domain\": \"string\",\n  \"support_email\": \"string\",\n  \"auto_resolve_after\": 0,\n  \"auto_resolve_message\": \"string\",\n  \"auto_resolve_ignore_waiting\": true,\n  \"industry\": \"string\",\n  \"company_size\": \"string\",\n  \"timezone\": \"string\"\n}"
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Account AgentBots",
+      "item": [
+        {
+          "name": "List all AgentBots",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/{{prefix}}/api/v1/accounts/{account_id}/agent_bots",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "{{prefix}}",
+                "api",
+                "v1",
+                "accounts",
+                "{account_id}",
+                "agent_bots"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Create an Agent Bot",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/{{prefix}}/api/v1/accounts/{account_id}/agent_bots",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "{{prefix}}",
+                "api",
+                "v1",
+                "accounts",
+                "{account_id}",
+                "agent_bots"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"string\",\n  \"description\": \"string\",\n  \"outgoing_url\": \"string\",\n  \"avatar\": \"string\",\n  \"avatar_url\": \"string\",\n  \"bot_type\": 0,\n  \"bot_config\": {}\n}"
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Get an agent bot details",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/{{prefix}}/api/v1/accounts/{account_id}/agent_bots/{id}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "{{prefix}}",
+                "api",
+                "v1",
+                "accounts",
+                "{account_id}",
+                "agent_bots",
+                "{id}"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Update an agent bot",
+          "request": {
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/{{prefix}}/api/v1/accounts/{account_id}/agent_bots/{id}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "{{prefix}}",
+                "api",
+                "v1",
+                "accounts",
+                "{account_id}",
+                "agent_bots",
+                "{id}"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"string\",\n  \"description\": \"string\",\n  \"outgoing_url\": \"string\",\n  \"avatar\": \"string\",\n  \"avatar_url\": \"string\",\n  \"bot_type\": 0,\n  \"bot_config\": {}\n}"
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Delete an AgentBot",
+          "request": {
+            "method": "DELETE",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/{{prefix}}/api/v1/accounts/{account_id}/agent_bots/{id}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "{{prefix}}",
+                "api",
+                "v1",
+                "accounts",
+                "{account_id}",
+                "agent_bots",
+                "{id}"
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Account Users",
+      "item": [
+        {
+          "name": "List all Account Users",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/{{prefix}}/platform/api/v1/accounts/{account_id}/account_users",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "{{prefix}}",
+                "platform",
+                "api",
+                "v1",
+                "accounts",
+                "{account_id}",
+                "account_users"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Create an Account User",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/{{prefix}}/platform/api/v1/accounts/{account_id}/account_users",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "{{prefix}}",
+                "platform",
+                "api",
+                "v1",
+                "accounts",
+                "{account_id}",
+                "account_users"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"user_id\": 0,\n  \"role\": \"string\"\n}"
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Delete an Account User",
+          "request": {
+            "method": "DELETE",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/{{prefix}}/platform/api/v1/accounts/{account_id}/account_users",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "{{prefix}}",
+                "platform",
+                "api",
+                "v1",
+                "accounts",
+                "{account_id}",
+                "account_users"
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Accounts",
+      "item": [
+        {
+          "name": "Create an Account",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/{{prefix}}/platform/api/v1/accounts",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "{{prefix}}",
+                "platform",
+                "api",
+                "v1",
+                "accounts"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"string\",\n  \"locale\": \"string\",\n  \"domain\": \"string\",\n  \"support_email\": \"string\",\n  \"status\": \"string\",\n  \"limits\": {},\n  \"custom_attributes\": {}\n}"
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Get an account details",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/{{prefix}}/platform/api/v1/accounts/{account_id}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "{{prefix}}",
+                "platform",
+                "api",
+                "v1",
+                "accounts",
+                "{account_id}"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Update an account",
+          "request": {
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/{{prefix}}/platform/api/v1/accounts/{account_id}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "{{prefix}}",
+                "platform",
+                "api",
+                "v1",
+                "accounts",
+                "{account_id}"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"string\",\n  \"locale\": \"string\",\n  \"domain\": \"string\",\n  \"support_email\": \"string\",\n  \"status\": \"string\",\n  \"limits\": {},\n  \"custom_attributes\": {}\n}"
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Delete an Account",
+          "request": {
+            "method": "DELETE",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/{{prefix}}/platform/api/v1/accounts/{account_id}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "{{prefix}}",
+                "platform",
+                "api",
+                "v1",
+                "accounts",
+                "{account_id}"
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "AgentBots",
+      "item": [
+        {
+          "name": "List all AgentBots",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/{{prefix}}/platform/api/v1/agent_bots",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "{{prefix}}",
+                "platform",
+                "api",
+                "v1",
+                "agent_bots"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Create an Agent Bot",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/{{prefix}}/platform/api/v1/agent_bots",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "{{prefix}}",
+                "platform",
+                "api",
+                "v1",
+                "agent_bots"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"string\",\n  \"description\": \"string\",\n  \"outgoing_url\": \"string\",\n  \"account_id\": 0,\n  \"avatar\": \"string\",\n  \"avatar_url\": \"string\"\n}"
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Get an agent bot details",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/{{prefix}}/platform/api/v1/agent_bots/{id}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "{{prefix}}",
+                "platform",
+                "api",
+                "v1",
+                "agent_bots",
+                "{id}"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Update an agent bot",
+          "request": {
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/{{prefix}}/platform/api/v1/agent_bots/{id}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "{{prefix}}",
+                "platform",
+                "api",
+                "v1",
+                "agent_bots",
+                "{id}"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"string\",\n  \"description\": \"string\",\n  \"outgoing_url\": \"string\",\n  \"account_id\": 0,\n  \"avatar\": \"string\",\n  \"avatar_url\": \"string\"\n}"
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Delete an AgentBot",
+          "request": {
+            "method": "DELETE",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/{{prefix}}/platform/api/v1/agent_bots/{id}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "{{prefix}}",
+                "platform",
+                "api",
+                "v1",
+                "agent_bots",
+                "{id}"
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Agents",
+      "item": [
+        {
+          "name": "List Agents in Account",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/{{prefix}}/api/v1/accounts/{account_id}/agents",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "{{prefix}}",
+                "api",
+                "v1",
+                "accounts",
+                "{account_id}",
+                "agents"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Add a New Agent",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/{{prefix}}/api/v1/accounts/{account_id}/agents",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "{{prefix}}",
+                "api",
+                "v1",
+                "accounts",
+                "{account_id}",
+                "agents"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"string\",\n  \"email\": \"string\",\n  \"role\": \"string\",\n  \"availability_status\": \"string\",\n  \"auto_offline\": true\n}"
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Update Agent in Account",
+          "request": {
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/{{prefix}}/api/v1/accounts/{account_id}/agents/{id}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "{{prefix}}",
+                "api",
+                "v1",
+                "accounts",
+                "{account_id}",
+                "agents",
+                "{id}"
+              ],
+              "variable": [
+                {
+                  "key": "id",
+                  "value": "1"
+                }
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"role\": \"string\",\n  \"availability_status\": \"string\",\n  \"auto_offline\": true\n}"
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Remove an Agent from Account",
+          "request": {
+            "method": "DELETE",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/{{prefix}}/api/v1/accounts/{account_id}/agents/{id}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "{{prefix}}",
+                "api",
+                "v1",
+                "accounts",
+                "{account_id}",
+                "agents",
+                "{id}"
+              ],
+              "variable": [
+                {
+                  "key": "id",
+                  "value": "1"
+                }
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Audit Logs",
+      "item": [
+        {
+          "name": "List Audit Logs in Account",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/{{prefix}}/api/v1/accounts/{account_id}/audit_logs",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "{{prefix}}",
+                "api",
+                "v1",
+                "accounts",
+                "{account_id}",
+                "audit_logs"
+              ],
+              "query": [
+                {
+                  "key": "page",
+                  "value": "",
+                  "description": "Page number for pagination",
+                  "disabled": true
+                }
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Automation Rule",
+      "item": [
+        {
+          "name": "List all automation rules in an account",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/{{prefix}}/api/v1/accounts/{account_id}/automation_rules",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "{{prefix}}",
+                "api",
+                "v1",
+                "accounts",
+                "{account_id}",
+                "automation_rules"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Add a new automation rule",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/{{prefix}}/api/v1/accounts/{account_id}/automation_rules",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "{{prefix}}",
+                "api",
+                "v1",
+                "accounts",
+                "{account_id}",
+                "automation_rules"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"string\",\n  \"description\": \"string\",\n  \"event_name\": \"string\",\n  \"active\": true,\n  \"actions\": [\n    {}\n  ],\n  \"conditions\": [\n    {}\n  ]\n}"
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Get a automation rule details",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/{{prefix}}/api/v1/accounts/{account_id}/automation_rules/{id}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "{{prefix}}",
+                "api",
+                "v1",
+                "accounts",
+                "{account_id}",
+                "automation_rules",
+                "{id}"
+              ],
+              "variable": [
+                {
+                  "key": "id",
+                  "value": "1"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Update automation rule in Account",
+          "request": {
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/{{prefix}}/api/v1/accounts/{account_id}/automation_rules/{id}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "{{prefix}}",
+                "api",
+                "v1",
+                "accounts",
+                "{account_id}",
+                "automation_rules",
+                "{id}"
+              ],
+              "variable": [
+                {
+                  "key": "id",
+                  "value": "1"
+                }
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"string\",\n  \"description\": \"string\",\n  \"event_name\": \"string\",\n  \"active\": true,\n  \"actions\": [\n    {}\n  ],\n  \"conditions\": [\n    {}\n  ]\n}"
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Remove a automation rule from account",
+          "request": {
+            "method": "DELETE",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/{{prefix}}/api/v1/accounts/{account_id}/automation_rules/{id}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "{{prefix}}",
+                "api",
+                "v1",
+                "accounts",
+                "{account_id}",
+                "automation_rules",
+                "{id}"
+              ],
+              "variable": [
+                {
+                  "key": "id",
+                  "value": "1"
+                }
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "CSAT Survey Page",
+      "item": [
+        {
+          "name": "Get CSAT survey page",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/{{prefix}}/survey/responses/{conversation_uuid}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "{{prefix}}",
+                "survey",
+                "responses",
+                "{conversation_uuid}"
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Canned Responses",
+      "item": [
+        {
+          "name": "List all Canned Responses in an Account",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/{{prefix}}/api/v1/accounts/{account_id}/canned_responses",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "{{prefix}}",
+                "api",
+                "v1",
+                "accounts",
+                "{account_id}",
+                "canned_responses"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Add a New Canned Response",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/{{prefix}}/api/v1/accounts/{account_id}/canned_responses",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "{{prefix}}",
+                "api",
+                "v1",
+                "accounts",
+                "{account_id}",
+                "canned_responses"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"content\": \"string\",\n  \"short_code\": \"string\"\n}"
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Update Canned Response in Account",
+          "request": {
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/{{prefix}}/api/v1/accounts/{account_id}/canned_responses/{id}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "{{prefix}}",
+                "api",
+                "v1",
+                "accounts",
+                "{account_id}",
+                "canned_responses",
+                "{id}"
+              ],
+              "variable": [
+                {
+                  "key": "id",
+                  "value": "1"
+                }
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"content\": \"string\",\n  \"short_code\": \"string\"\n}"
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Remove a Canned Response from Account",
+          "request": {
+            "method": "DELETE",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/{{prefix}}/api/v1/accounts/{account_id}/canned_responses/{id}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "{{prefix}}",
+                "api",
+                "v1",
+                "accounts",
+                "{account_id}",
+                "canned_responses",
+                "{id}"
+              ],
+              "variable": [
+                {
+                  "key": "id",
+                  "value": "1"
+                }
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Contact Labels",
+      "item": [
+        {
+          "name": "List Labels",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/{{prefix}}/api/v1/accounts/{account_id}/contacts/{id}/labels",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "{{prefix}}",
+                "api",
+                "v1",
+                "accounts",
+                "{account_id}",
+                "contacts",
+                "{id}",
+                "labels"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Add Labels",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/{{prefix}}/api/v1/accounts/{account_id}/contacts/{id}/labels",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "{{prefix}}",
+                "api",
+                "v1",
+                "accounts",
+                "{account_id}",
+                "contacts",
+                "{id}",
+                "labels"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"labels\": [\n    \"string\"\n  ]\n}"
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Contacts",
+      "item": [
+        {
+          "name": "List Contacts",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/{{prefix}}/api/v1/accounts/{account_id}/contacts",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "{{prefix}}",
+                "api",
+                "v1",
+                "accounts",
+                "{account_id}",
+                "contacts"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Create Contact",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/{{prefix}}/api/v1/accounts/{account_id}/contacts",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "{{prefix}}",
+                "api",
+                "v1",
+                "accounts",
+                "{account_id}",
+                "contacts"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"inbox_id\": 0,\n  \"name\": \"string\",\n  \"email\": \"string\",\n  \"blocked\": true,\n  \"phone_number\": \"string\",\n  \"avatar\": \"string\",\n  \"avatar_url\": \"string\",\n  \"identifier\": \"string\",\n  \"additional_attributes\": {},\n  \"custom_attributes\": {}\n}"
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Show Contact",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/{{prefix}}/api/v1/accounts/{account_id}/contacts/{id}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "{{prefix}}",
+                "api",
+                "v1",
+                "accounts",
+                "{account_id}",
+                "contacts",
+                "{id}"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Update Contact",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/{{prefix}}/api/v1/accounts/{account_id}/contacts/{id}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "{{prefix}}",
+                "api",
+                "v1",
+                "accounts",
+                "{account_id}",
+                "contacts",
+                "{id}"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"string\",\n  \"email\": \"string\",\n  \"blocked\": true,\n  \"phone_number\": \"string\",\n  \"avatar\": \"string\",\n  \"avatar_url\": \"string\",\n  \"identifier\": \"string\",\n  \"additional_attributes\": {},\n  \"custom_attributes\": {}\n}"
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Delete Contact",
+          "request": {
+            "method": "DELETE",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/{{prefix}}/api/v1/accounts/{account_id}/contacts/{id}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "{{prefix}}",
+                "api",
+                "v1",
+                "accounts",
+                "{account_id}",
+                "contacts",
+                "{id}"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Contact Conversations",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/{{prefix}}/api/v1/accounts/{account_id}/contacts/{id}/conversations",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "{{prefix}}",
+                "api",
+                "v1",
+                "accounts",
+                "{account_id}",
+                "contacts",
+                "{id}",
+                "conversations"
+              ],
+              "variable": [
+                {
+                  "key": "id",
+                  "value": "1"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Search Contacts",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/{{prefix}}/api/v1/accounts/{account_id}/contacts/search",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "{{prefix}}",
+                "api",
+                "v1",
+                "accounts",
+                "{account_id}",
+                "contacts",
+                "search"
+              ],
+              "query": [
+                {
+                  "key": "q",
+                  "value": "",
+                  "description": "Search using contact `name`, `identifier`, `email` or `phone number`",
+                  "disabled": true
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Contact Filter",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/{{prefix}}/api/v1/accounts/{account_id}/contacts/filter",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "{{prefix}}",
+                "api",
+                "v1",
+                "accounts",
+                "{account_id}",
+                "contacts",
+                "filter"
+              ],
+              "query": [
+                {
+                  "key": "page",
+                  "value": "",
+                  "description": "",
+                  "disabled": true
+                }
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"payload\": [\n    {\n      \"attribute_key\": \"string\",\n      \"filter_operator\": \"string\",\n      \"values\": [\n        \"string\"\n      ],\n      \"query_operator\": \"string\"\n    }\n  ]\n}"
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Create contact inbox",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/{{prefix}}/api/v1/accounts/{account_id}/contacts/{id}/contact_inboxes",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "{{prefix}}",
+                "api",
+                "v1",
+                "accounts",
+                "{account_id}",
+                "contacts",
+                "{id}",
+                "contact_inboxes"
+              ],
+              "variable": [
+                {
+                  "key": "id",
+                  "value": "1"
+                }
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"inbox_id\": 0,\n  \"source_id\": \"string\"\n}"
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Get Contactable Inboxes",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/{{prefix}}/api/v1/accounts/{account_id}/contacts/{id}/contactable_inboxes",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "{{prefix}}",
+                "api",
+                "v1",
+                "accounts",
+                "{account_id}",
+                "contacts",
+                "{id}",
+                "contactable_inboxes"
+              ],
+              "variable": [
+                {
+                  "key": "id",
+                  "value": "1"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Merge Contacts",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/{{prefix}}/api/v1/accounts/{account_id}/actions/contact_merge",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "{{prefix}}",
+                "api",
+                "v1",
+                "accounts",
+                "{account_id}",
+                "actions",
+                "contact_merge"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"base_contact_id\": 0,\n  \"mergee_contact_id\": 0\n}"
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Contacts API",
+      "item": [
+        {
+          "name": "Create a contact",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/{{prefix}}/public/api/v1/inboxes/{inbox_identifier}/contacts",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "{{prefix}}",
+                "public",
+                "api",
+                "v1",
+                "inboxes",
+                "{inbox_identifier}",
+                "contacts"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"identifier\": \"string\",\n  \"identifier_hash\": \"string\",\n  \"email\": \"string\",\n  \"name\": \"string\",\n  \"phone_number\": \"string\",\n  \"avatar\": \"string\",\n  \"custom_attributes\": {}\n}"
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Get a contact",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/{{prefix}}/public/api/v1/inboxes/{inbox_identifier}/contacts/{contact_identifier}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "{{prefix}}",
+                "public",
+                "api",
+                "v1",
+                "inboxes",
+                "{inbox_identifier}",
+                "contacts",
+                "{contact_identifier}"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Update a contact",
+          "request": {
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/{{prefix}}/public/api/v1/inboxes/{inbox_identifier}/contacts/{contact_identifier}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "{{prefix}}",
+                "public",
+                "api",
+                "v1",
+                "inboxes",
+                "{inbox_identifier}",
+                "contacts",
+                "{contact_identifier}"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"identifier\": \"string\",\n  \"identifier_hash\": \"string\",\n  \"email\": \"string\",\n  \"name\": \"string\",\n  \"phone_number\": \"string\",\n  \"avatar\": \"string\",\n  \"custom_attributes\": {}\n}"
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Conversation",
+      "item": [
+        {
+          "name": "Get messages from a conversation",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/{{prefix}}/accounts/{account_id}/conversations/{conversation_id}/messages",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "{{prefix}}",
+                "accounts",
+                "{account_id}",
+                "conversations",
+                "{conversation_id}",
+                "messages"
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Conversation Assignments",
+      "item": [
+        {
+          "name": "Assign Conversation",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/{{prefix}}/api/v1/accounts/{account_id}/conversations/{conversation_id}/assignments",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "{{prefix}}",
+                "api",
+                "v1",
+                "accounts",
+                "{account_id}",
+                "conversations",
+                "{conversation_id}",
+                "assignments"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"assignee_id\": 0,\n  \"team_id\": 0\n}"
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Conversations",
+      "item": [
+        {
+          "name": "Get Conversation Counts",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/{{prefix}}/api/v1/accounts/{account_id}/conversations/meta",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "{{prefix}}",
+                "api",
+                "v1",
+                "accounts",
+                "{account_id}",
+                "conversations",
+                "meta"
+              ],
+              "query": [
+                {
+                  "key": "status",
+                  "value": "",
+                  "description": "Filter by conversation status.",
+                  "disabled": true
+                },
+                {
+                  "key": "q",
+                  "value": "",
+                  "description": "Filters conversations with messages containing the search term",
+                  "disabled": true
+                },
+                {
+                  "key": "inbox_id",
+                  "value": "",
+                  "description": "",
+                  "disabled": true
+                },
+                {
+                  "key": "team_id",
+                  "value": "",
+                  "description": "",
+                  "disabled": true
+                },
+                {
+                  "key": "labels",
+                  "value": "",
+                  "description": "",
+                  "disabled": true
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Conversations List",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/{{prefix}}/api/v1/accounts/{account_id}/conversations",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "{{prefix}}",
+                "api",
+                "v1",
+                "accounts",
+                "{account_id}",
+                "conversations"
+              ],
+              "query": [
+                {
+                  "key": "assignee_type",
+                  "value": "",
+                  "description": "Filter conversations by assignee type.",
+                  "disabled": true
+                },
+                {
+                  "key": "status",
+                  "value": "",
+                  "description": "Filter by conversation status.",
+                  "disabled": true
+                },
+                {
+                  "key": "q",
+                  "value": "",
+                  "description": "Filters conversations with messages containing the search term",
+                  "disabled": true
+                },
+                {
+                  "key": "inbox_id",
+                  "value": "",
+                  "description": "",
+                  "disabled": true
+                },
+                {
+                  "key": "team_id",
+                  "value": "",
+                  "description": "",
+                  "disabled": true
+                },
+                {
+                  "key": "labels",
+                  "value": "",
+                  "description": "",
+                  "disabled": true
+                },
+                {
+                  "key": "page",
+                  "value": "",
+                  "description": "paginate through conversations",
+                  "disabled": true
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Create New Conversation",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/{{prefix}}/api/v1/accounts/{account_id}/conversations",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "{{prefix}}",
+                "api",
+                "v1",
+                "accounts",
+                "{account_id}",
+                "conversations"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"source_id\": \"string\",\n  \"inbox_id\": 0,\n  \"contact_id\": 0,\n  \"additional_attributes\": {},\n  \"custom_attributes\": {},\n  \"status\": \"string\",\n  \"assignee_id\": 0,\n  \"team_id\": 0,\n  \"snoozed_until\": \"string\",\n  \"message\": {\n    \"content\": \"string\",\n    \"template_params\": {\n      \"name\": \"string\",\n      \"category\": \"string\",\n      \"language\": \"string\",\n      \"processed_params\": {}\n    }\n  }\n}"
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Conversations Filter",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/{{prefix}}/api/v1/accounts/{account_id}/conversations/filter",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "{{prefix}}",
+                "api",
+                "v1",
+                "accounts",
+                "{account_id}",
+                "conversations",
+                "filter"
+              ],
+              "query": [
+                {
+                  "key": "page",
+                  "value": "",
+                  "description": "",
+                  "disabled": true
+                }
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"payload\": [\n    {\n      \"attribute_key\": \"string\",\n      \"filter_operator\": \"string\",\n      \"values\": [\n        \"string\"\n      ],\n      \"query_operator\": \"string\"\n    }\n  ]\n}"
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Conversation Details",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/{{prefix}}/api/v1/accounts/{account_id}/conversations/{conversation_id}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "{{prefix}}",
+                "api",
+                "v1",
+                "accounts",
+                "{account_id}",
+                "conversations",
+                "{conversation_id}"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Update Conversation",
+          "request": {
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/{{prefix}}/api/v1/accounts/{account_id}/conversations/{conversation_id}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "{{prefix}}",
+                "api",
+                "v1",
+                "accounts",
+                "{account_id}",
+                "conversations",
+                "{conversation_id}"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"priority\": \"string\",\n  \"sla_policy_id\": 0\n}"
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Toggle Status",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/{{prefix}}/api/v1/accounts/{account_id}/conversations/{conversation_id}/toggle_status",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "{{prefix}}",
+                "api",
+                "v1",
+                "accounts",
+                "{account_id}",
+                "conversations",
+                "{conversation_id}",
+                "toggle_status"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"status\": \"string\",\n  \"snoozed_until\": 0\n}"
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Toggle Priority",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/{{prefix}}/api/v1/accounts/{account_id}/conversations/{conversation_id}/toggle_priority",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "{{prefix}}",
+                "api",
+                "v1",
+                "accounts",
+                "{account_id}",
+                "conversations",
+                "{conversation_id}",
+                "toggle_priority"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"priority\": \"string\"\n}"
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Update Custom Attributes",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/{{prefix}}/api/v1/accounts/{account_id}/conversations/{conversation_id}/custom_attributes",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "{{prefix}}",
+                "api",
+                "v1",
+                "accounts",
+                "{account_id}",
+                "conversations",
+                "{conversation_id}",
+                "custom_attributes"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"custom_attributes\": {}\n}"
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "List Labels",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/{{prefix}}/api/v1/accounts/{account_id}/conversations/{conversation_id}/labels",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "{{prefix}}",
+                "api",
+                "v1",
+                "accounts",
+                "{account_id}",
+                "conversations",
+                "{conversation_id}",
+                "labels"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Add Labels",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/{{prefix}}/api/v1/accounts/{account_id}/conversations/{conversation_id}/labels",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "{{prefix}}",
+                "api",
+                "v1",
+                "accounts",
+                "{account_id}",
+                "conversations",
+                "{conversation_id}",
+                "labels"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"labels\": [\n    \"string\"\n  ]\n}"
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Conversation Reporting Events",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/{{prefix}}/api/v1/accounts/{account_id}/conversations/{conversation_id}/reporting_events",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "{{prefix}}",
+                "api",
+                "v1",
+                "accounts",
+                "{account_id}",
+                "conversations",
+                "{conversation_id}",
+                "reporting_events"
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Conversations API",
+      "item": [
+        {
+          "name": "Create a conversation",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/{{prefix}}/public/api/v1/inboxes/{inbox_identifier}/contacts/{contact_identifier}/conversations",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "{{prefix}}",
+                "public",
+                "api",
+                "v1",
+                "inboxes",
+                "{inbox_identifier}",
+                "contacts",
+                "{contact_identifier}",
+                "conversations"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"custom_attributes\": {}\n}"
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "List all conversations",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/{{prefix}}/public/api/v1/inboxes/{inbox_identifier}/contacts/{contact_identifier}/conversations",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "{{prefix}}",
+                "public",
+                "api",
+                "v1",
+                "inboxes",
+                "{inbox_identifier}",
+                "contacts",
+                "{contact_identifier}",
+                "conversations"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Get a single conversation",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/{{prefix}}/public/api/v1/inboxes/{inbox_identifier}/contacts/{contact_identifier}/conversations/{conversation_id}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "{{prefix}}",
+                "public",
+                "api",
+                "v1",
+                "inboxes",
+                "{inbox_identifier}",
+                "contacts",
+                "{contact_identifier}",
+                "conversations",
+                "{conversation_id}"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Resolve a conversation",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/{{prefix}}/public/api/v1/inboxes/{inbox_identifier}/contacts/{contact_identifier}/conversations/{conversation_id}/toggle_status",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "{{prefix}}",
+                "public",
+                "api",
+                "v1",
+                "inboxes",
+                "{inbox_identifier}",
+                "contacts",
+                "{contact_identifier}",
+                "conversations",
+                "{conversation_id}",
+                "toggle_status"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Toggle typing status",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/{{prefix}}/public/api/v1/inboxes/{inbox_identifier}/contacts/{contact_identifier}/conversations/{conversation_id}/toggle_typing",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "{{prefix}}",
+                "public",
+                "api",
+                "v1",
+                "inboxes",
+                "{inbox_identifier}",
+                "contacts",
+                "{contact_identifier}",
+                "conversations",
+                "{conversation_id}",
+                "toggle_typing"
+              ],
+              "query": [
+                {
+                  "key": "typing_status",
+                  "value": "{{typing_status}}",
+                  "description": "Typing status, either 'on' or 'off'",
+                  "disabled": false
+                }
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"typing_status\": \"string\"\n}"
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Update last seen",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/{{prefix}}/public/api/v1/inboxes/{inbox_identifier}/contacts/{contact_identifier}/conversations/{conversation_id}/update_last_seen",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "{{prefix}}",
+                "public",
+                "api",
+                "v1",
+                "inboxes",
+                "{inbox_identifier}",
+                "contacts",
+                "{contact_identifier}",
+                "conversations",
+                "{conversation_id}",
+                "update_last_seen"
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Custom Attributes",
+      "item": [
+        {
+          "name": "List all custom attributes in an account",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/{{prefix}}/api/v1/accounts/{account_id}/custom_attribute_definitions",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "{{prefix}}",
+                "api",
+                "v1",
+                "accounts",
+                "{account_id}",
+                "custom_attribute_definitions"
+              ],
+              "query": [
+                {
+                  "key": "attribute_model",
+                  "value": "{{attribute_model}}",
+                  "description": "conversation_attribute(0)/contact_attribute(1)",
+                  "disabled": false
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Add a new custom attribute",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/{{prefix}}/api/v1/accounts/{account_id}/custom_attribute_definitions",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "{{prefix}}",
+                "api",
+                "v1",
+                "accounts",
+                "{account_id}",
+                "custom_attribute_definitions"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"attribute_display_name\": \"string\",\n  \"attribute_display_type\": 0,\n  \"attribute_description\": \"string\",\n  \"attribute_key\": \"string\",\n  \"attribute_values\": [\n    \"string\"\n  ],\n  \"attribute_model\": 0,\n  \"regex_pattern\": \"string\",\n  \"regex_cue\": \"string\"\n}"
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Get a custom attribute details",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/{{prefix}}/api/v1/accounts/{account_id}/custom_attribute_definitions/{id}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "{{prefix}}",
+                "api",
+                "v1",
+                "accounts",
+                "{account_id}",
+                "custom_attribute_definitions",
+                "{id}"
+              ],
+              "variable": [
+                {
+                  "key": "id",
+                  "value": "1"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Update custom attribute in Account",
+          "request": {
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/{{prefix}}/api/v1/accounts/{account_id}/custom_attribute_definitions/{id}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "{{prefix}}",
+                "api",
+                "v1",
+                "accounts",
+                "{account_id}",
+                "custom_attribute_definitions",
+                "{id}"
+              ],
+              "variable": [
+                {
+                  "key": "id",
+                  "value": "1"
+                }
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"attribute_display_name\": \"string\",\n  \"attribute_display_type\": 0,\n  \"attribute_description\": \"string\",\n  \"attribute_key\": \"string\",\n  \"attribute_values\": [\n    \"string\"\n  ],\n  \"attribute_model\": 0,\n  \"regex_pattern\": \"string\",\n  \"regex_cue\": \"string\"\n}"
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Remove a custom attribute from account",
+          "request": {
+            "method": "DELETE",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/{{prefix}}/api/v1/accounts/{account_id}/custom_attribute_definitions/{id}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "{{prefix}}",
+                "api",
+                "v1",
+                "accounts",
+                "{account_id}",
+                "custom_attribute_definitions",
+                "{id}"
+              ],
+              "variable": [
+                {
+                  "key": "id",
+                  "value": "1"
+                }
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Custom Filters",
+      "item": [
+        {
+          "name": "List all custom filters",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/{{prefix}}/api/v1/accounts/{account_id}/custom_filters",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "{{prefix}}",
+                "api",
+                "v1",
+                "accounts",
+                "{account_id}",
+                "custom_filters"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Create a custom filter",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/{{prefix}}/api/v1/accounts/{account_id}/custom_filters",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "{{prefix}}",
+                "api",
+                "v1",
+                "accounts",
+                "{account_id}",
+                "custom_filters"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"string\",\n  \"type\": \"string\",\n  \"query\": {}\n}"
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Get a custom filter details",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/{{prefix}}/api/v1/accounts/{account_id}/custom_filters/{custom_filter_id}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "{{prefix}}",
+                "api",
+                "v1",
+                "accounts",
+                "{account_id}",
+                "custom_filters",
+                "{custom_filter_id}"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Update a custom filter",
+          "request": {
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/{{prefix}}/api/v1/accounts/{account_id}/custom_filters/{custom_filter_id}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "{{prefix}}",
+                "api",
+                "v1",
+                "accounts",
+                "{account_id}",
+                "custom_filters",
+                "{custom_filter_id}"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"string\",\n  \"type\": \"string\",\n  \"query\": {}\n}"
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Delete a custom filter",
+          "request": {
+            "method": "DELETE",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/{{prefix}}/api/v1/accounts/{account_id}/custom_filters/{custom_filter_id}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "{{prefix}}",
+                "api",
+                "v1",
+                "accounts",
+                "{account_id}",
+                "custom_filters",
+                "{custom_filter_id}"
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Help Center",
+      "item": [
+        {
+          "name": "Add a new portal",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/{{prefix}}/api/v1/accounts/{account_id}/portals",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "{{prefix}}",
+                "api",
+                "v1",
+                "accounts",
+                "{account_id}",
+                "portals"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"color\": \"string\",\n  \"custom_domain\": \"string\",\n  \"header_text\": \"string\",\n  \"homepage_link\": \"string\",\n  \"name\": \"string\",\n  \"page_title\": \"string\",\n  \"slug\": \"string\",\n  \"archived\": true,\n  \"config\": {}\n}"
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "List all portals in an account",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/{{prefix}}/api/v1/accounts/{account_id}/portals",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "{{prefix}}",
+                "api",
+                "v1",
+                "accounts",
+                "{account_id}",
+                "portals"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Update a portal",
+          "request": {
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/{{prefix}}/api/v1/accounts/{account_id}/portals/{id}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "{{prefix}}",
+                "api",
+                "v1",
+                "accounts",
+                "{account_id}",
+                "portals",
+                "{id}"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"color\": \"string\",\n  \"custom_domain\": \"string\",\n  \"header_text\": \"string\",\n  \"homepage_link\": \"string\",\n  \"name\": \"string\",\n  \"page_title\": \"string\",\n  \"slug\": \"string\",\n  \"archived\": true,\n  \"config\": {}\n}"
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Add a new category",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/{{prefix}}/api/v1/accounts/{account_id}/portals/{id}/categories",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "{{prefix}}",
+                "api",
+                "v1",
+                "accounts",
+                "{account_id}",
+                "portals",
+                "{id}",
+                "categories"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"string\",\n  \"description\": \"string\",\n  \"position\": 0,\n  \"slug\": \"string\",\n  \"locale\": \"string\",\n  \"icon\": \"string\",\n  \"parent_category_id\": 0,\n  \"associated_category_id\": 0\n}"
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Add a new article",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/{{prefix}}/api/v1/accounts/{account_id}/portals/{id}/articles",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "{{prefix}}",
+                "api",
+                "v1",
+                "accounts",
+                "{account_id}",
+                "portals",
+                "{id}",
+                "articles"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"title\": \"string\",\n  \"slug\": \"string\",\n  \"position\": 0,\n  \"content\": \"string\",\n  \"description\": \"string\",\n  \"category_id\": 0,\n  \"author_id\": 0,\n  \"associated_article_id\": 0,\n  \"status\": 0,\n  \"locale\": \"string\",\n  \"meta\": {}\n}"
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Inbox API",
+      "item": [
+        {
+          "name": "Inbox details",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/{{prefix}}/public/api/v1/inboxes/{inbox_identifier}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "{{prefix}}",
+                "public",
+                "api",
+                "v1",
+                "inboxes",
+                "{inbox_identifier}"
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Inboxes",
+      "item": [
+        {
+          "name": "List all inboxes",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/{{prefix}}/api/v1/accounts/{account_id}/inboxes",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "{{prefix}}",
+                "api",
+                "v1",
+                "accounts",
+                "{account_id}",
+                "inboxes"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Get an inbox",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/{{prefix}}/api/v1/accounts/{account_id}/inboxes/{id}/",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "{{prefix}}",
+                "api",
+                "v1",
+                "accounts",
+                "{account_id}",
+                "inboxes",
+                "{id}"
+              ],
+              "variable": [
+                {
+                  "key": "id",
+                  "value": "1"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Create an inbox",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/{{prefix}}/api/v1/accounts/{account_id}/inboxes/",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "{{prefix}}",
+                "api",
+                "v1",
+                "accounts",
+                "{account_id}",
+                "inboxes"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"string\",\n  \"avatar\": \"string\",\n  \"greeting_enabled\": true,\n  \"greeting_message\": \"string\",\n  \"enable_email_collect\": true,\n  \"csat_survey_enabled\": true,\n  \"enable_auto_assignment\": true,\n  \"working_hours_enabled\": true,\n  \"out_of_office_message\": \"string\",\n  \"timezone\": \"string\",\n  \"allow_messages_after_resolved\": true,\n  \"lock_to_single_conversation\": true,\n  \"portal_id\": 0,\n  \"sender_name_type\": \"string\",\n  \"business_name\": \"string\",\n  \"channel\": {\n    \"type\": \"string\",\n    \"website_url\": \"string\",\n    \"welcome_title\": \"string\",\n    \"welcome_tagline\": \"string\",\n    \"widget_color\": \"string\"\n  }\n}"
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Update Inbox",
+          "request": {
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/{{prefix}}/api/v1/accounts/{account_id}/inboxes/{id}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "{{prefix}}",
+                "api",
+                "v1",
+                "accounts",
+                "{account_id}",
+                "inboxes",
+                "{id}"
+              ],
+              "variable": [
+                {
+                  "key": "id",
+                  "value": "1"
+                }
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"string\",\n  \"avatar\": \"string\",\n  \"greeting_enabled\": true,\n  \"greeting_message\": \"string\",\n  \"enable_email_collect\": true,\n  \"csat_survey_enabled\": true,\n  \"enable_auto_assignment\": true,\n  \"working_hours_enabled\": true,\n  \"out_of_office_message\": \"string\",\n  \"timezone\": \"string\",\n  \"allow_messages_after_resolved\": true,\n  \"lock_to_single_conversation\": true,\n  \"portal_id\": 0,\n  \"sender_name_type\": \"string\",\n  \"business_name\": \"string\",\n  \"channel\": {\n    \"website_url\": \"string\",\n    \"welcome_title\": \"string\",\n    \"welcome_tagline\": \"string\",\n    \"widget_color\": \"string\"\n  }\n}"
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Show Inbox Agent Bot",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/{{prefix}}/api/v1/accounts/{account_id}/inboxes/{id}/agent_bot",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "{{prefix}}",
+                "api",
+                "v1",
+                "accounts",
+                "{account_id}",
+                "inboxes",
+                "{id}",
+                "agent_bot"
+              ],
+              "variable": [
+                {
+                  "key": "id",
+                  "value": "1"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Add or remove agent bot",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/{{prefix}}/api/v1/accounts/{account_id}/inboxes/{id}/set_agent_bot",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "{{prefix}}",
+                "api",
+                "v1",
+                "accounts",
+                "{account_id}",
+                "inboxes",
+                "{id}",
+                "set_agent_bot"
+              ],
+              "variable": [
+                {
+                  "key": "id",
+                  "value": "1"
+                }
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"agent_bot\": 0\n}"
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "List Agents in Inbox",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/{{prefix}}/api/v1/accounts/{account_id}/inbox_members/{inbox_id}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "{{prefix}}",
+                "api",
+                "v1",
+                "accounts",
+                "{account_id}",
+                "inbox_members",
+                "{inbox_id}"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Add a New Agent",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/{{prefix}}/api/v1/accounts/{account_id}/inbox_members",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "{{prefix}}",
+                "api",
+                "v1",
+                "accounts",
+                "{account_id}",
+                "inbox_members"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"inbox_id\": 0,\n  \"user_ids\": [\n    0\n  ]\n}"
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Update Agents in Inbox",
+          "request": {
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/{{prefix}}/api/v1/accounts/{account_id}/inbox_members",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "{{prefix}}",
+                "api",
+                "v1",
+                "accounts",
+                "{account_id}",
+                "inbox_members"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"inbox_id\": \"string\",\n  \"user_ids\": [\n    0\n  ]\n}"
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Remove an Agent from Inbox",
+          "request": {
+            "method": "DELETE",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/{{prefix}}/api/v1/accounts/{account_id}/inbox_members",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "{{prefix}}",
+                "api",
+                "v1",
+                "accounts",
+                "{account_id}",
+                "inbox_members"
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Integrations",
+      "item": [
+        {
+          "name": "List all the Integrations",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/{{prefix}}/api/v1/accounts/{account_id}/integrations/apps",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "{{prefix}}",
+                "api",
+                "v1",
+                "accounts",
+                "{account_id}",
+                "integrations",
+                "apps"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Create an integration hook",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/{{prefix}}/api/v1/accounts/{account_id}/integrations/hooks",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "{{prefix}}",
+                "api",
+                "v1",
+                "accounts",
+                "{account_id}",
+                "integrations",
+                "hooks"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"app_id\": 0,\n  \"inbox_id\": 0,\n  \"status\": 0,\n  \"settings\": {}\n}"
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Update an Integration Hook",
+          "request": {
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/{{prefix}}/api/v1/accounts/{account_id}/integrations/hooks/{hook_id}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "{{prefix}}",
+                "api",
+                "v1",
+                "accounts",
+                "{account_id}",
+                "integrations",
+                "hooks",
+                "{hook_id}"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"status\": 0,\n  \"settings\": {}\n}"
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Delete an Integration Hook",
+          "request": {
+            "method": "DELETE",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/{{prefix}}/api/v1/accounts/{account_id}/integrations/hooks/{hook_id}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "{{prefix}}",
+                "api",
+                "v1",
+                "accounts",
+                "{account_id}",
+                "integrations",
+                "hooks",
+                "{hook_id}"
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Messages",
+      "item": [
+        {
+          "name": "Get messages",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/{{prefix}}/api/v1/accounts/{account_id}/conversations/{conversation_id}/messages",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "{{prefix}}",
+                "api",
+                "v1",
+                "accounts",
+                "{account_id}",
+                "conversations",
+                "{conversation_id}",
+                "messages"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Create New Message",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/{{prefix}}/api/v1/accounts/{account_id}/conversations/{conversation_id}/messages",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "{{prefix}}",
+                "api",
+                "v1",
+                "accounts",
+                "{account_id}",
+                "conversations",
+                "{conversation_id}",
+                "messages"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"content\": \"string\",\n  \"message_type\": \"string\",\n  \"private\": true,\n  \"content_type\": \"string\",\n  \"content_attributes\": {},\n  \"campaign_id\": 0,\n  \"template_params\": {\n    \"name\": \"string\",\n    \"category\": \"string\",\n    \"language\": \"string\",\n    \"processed_params\": {\n      \"body\": {},\n      \"header\": {\n        \"media_url\": \"string\",\n        \"media_type\": \"string\"\n      },\n      \"buttons\": [\n        {\n          \"type\": \"string\",\n          \"parameter\": \"string\"\n        }\n      ]\n    }\n  }\n}"
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Delete a message",
+          "request": {
+            "method": "DELETE",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/{{prefix}}/api/v1/accounts/{account_id}/conversations/{conversation_id}/messages/{message_id}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "{{prefix}}",
+                "api",
+                "v1",
+                "accounts",
+                "{account_id}",
+                "conversations",
+                "{conversation_id}",
+                "messages",
+                "{message_id}"
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Messages API",
+      "item": [
+        {
+          "name": "Create a message",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/{{prefix}}/public/api/v1/inboxes/{inbox_identifier}/contacts/{contact_identifier}/conversations/{conversation_id}/messages",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "{{prefix}}",
+                "public",
+                "api",
+                "v1",
+                "inboxes",
+                "{inbox_identifier}",
+                "contacts",
+                "{contact_identifier}",
+                "conversations",
+                "{conversation_id}",
+                "messages"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"content\": \"string\",\n  \"echo_id\": \"string\"\n}"
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "List all messages",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/{{prefix}}/public/api/v1/inboxes/{inbox_identifier}/contacts/{contact_identifier}/conversations/{conversation_id}/messages",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "{{prefix}}",
+                "public",
+                "api",
+                "v1",
+                "inboxes",
+                "{inbox_identifier}",
+                "contacts",
+                "{contact_identifier}",
+                "conversations",
+                "{conversation_id}",
+                "messages"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Update a message",
+          "request": {
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/{{prefix}}/public/api/v1/inboxes/{inbox_identifier}/contacts/{contact_identifier}/conversations/{conversation_id}/messages/{message_id}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "{{prefix}}",
+                "public",
+                "api",
+                "v1",
+                "inboxes",
+                "{inbox_identifier}",
+                "contacts",
+                "{contact_identifier}",
+                "conversations",
+                "{conversation_id}",
+                "messages",
+                "{message_id}"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"submitted_values\": {\n    \"name\": \"string\",\n    \"title\": \"string\",\n    \"value\": \"string\",\n    \"csat_survey_response\": {\n      \"feedback_message\": \"string\",\n      \"rating\": 0\n    }\n  }\n}"
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Profile",
+      "item": [
+        {
+          "name": "Fetch user profile",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/{{prefix}}/api/v1/profile",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "{{prefix}}",
+                "api",
+                "v1",
+                "profile"
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Reports",
+      "item": [
+        {
+          "name": "Account Reporting Events",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/{{prefix}}/api/v1/accounts/{account_id}/reporting_events",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "{{prefix}}",
+                "api",
+                "v1",
+                "accounts",
+                "{account_id}",
+                "reporting_events"
+              ],
+              "query": [
+                {
+                  "key": "since",
+                  "value": "",
+                  "description": "The timestamp from where events should start (Unix timestamp in seconds)",
+                  "disabled": true
+                },
+                {
+                  "key": "until",
+                  "value": "",
+                  "description": "The timestamp from where events should stop (Unix timestamp in seconds)",
+                  "disabled": true
+                },
+                {
+                  "key": "inbox_id",
+                  "value": "",
+                  "description": "Filter events by inbox ID",
+                  "disabled": true
+                },
+                {
+                  "key": "user_id",
+                  "value": "",
+                  "description": "Filter events by user/agent ID",
+                  "disabled": true
+                },
+                {
+                  "key": "name",
+                  "value": "",
+                  "description": "Filter events by event name (e.g., first_response, resolution, reply_time)",
+                  "disabled": true
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Get Account reports",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/{{prefix}}/api/v2/accounts/{account_id}/reports",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "{{prefix}}",
+                "api",
+                "v2",
+                "accounts",
+                "{account_id}",
+                "reports"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Get Account reports summary",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/{{prefix}}/api/v2/accounts/{account_id}/reports/summary",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "{{prefix}}",
+                "api",
+                "v2",
+                "accounts",
+                "{account_id}",
+                "reports",
+                "summary"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Account Conversation Metrics",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/{{prefix}}/api/v2/accounts/{account_id}/reports/conversations",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "{{prefix}}",
+                "api",
+                "v2",
+                "accounts",
+                "{account_id}",
+                "reports",
+                "conversations"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Agent Conversation Metrics",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/{{prefix}}/api/v2/accounts/{account_id}/reports/conversations/",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "{{prefix}}",
+                "api",
+                "v2",
+                "accounts",
+                "{account_id}",
+                "reports",
+                "conversations"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Get conversation statistics grouped by channel type",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/{{prefix}}/api/v2/accounts/{account_id}/summary_reports/channel",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "{{prefix}}",
+                "api",
+                "v2",
+                "accounts",
+                "{account_id}",
+                "summary_reports",
+                "channel"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Get conversation statistics grouped by inbox",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/{{prefix}}/api/v2/accounts/{account_id}/summary_reports/inbox",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "{{prefix}}",
+                "api",
+                "v2",
+                "accounts",
+                "{account_id}",
+                "summary_reports",
+                "inbox"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Get conversation statistics grouped by agent",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/{{prefix}}/api/v2/accounts/{account_id}/summary_reports/agent",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "{{prefix}}",
+                "api",
+                "v2",
+                "accounts",
+                "{account_id}",
+                "summary_reports",
+                "agent"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Get conversation statistics grouped by team",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/{{prefix}}/api/v2/accounts/{account_id}/summary_reports/team",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "{{prefix}}",
+                "api",
+                "v2",
+                "accounts",
+                "{account_id}",
+                "summary_reports",
+                "team"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Get first response time distribution by channel",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/{{prefix}}/api/v2/accounts/{account_id}/reports/first_response_time_distribution",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "{{prefix}}",
+                "api",
+                "v2",
+                "accounts",
+                "{account_id}",
+                "reports",
+                "first_response_time_distribution"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Get inbox-label matrix report",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/{{prefix}}/api/v2/accounts/{account_id}/reports/inbox_label_matrix",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "{{prefix}}",
+                "api",
+                "v2",
+                "accounts",
+                "{account_id}",
+                "reports",
+                "inbox_label_matrix"
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Teams",
+      "item": [
+        {
+          "name": "List all teams",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/{{prefix}}/api/v1/accounts/{account_id}/teams",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "{{prefix}}",
+                "api",
+                "v1",
+                "accounts",
+                "{account_id}",
+                "teams"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Create a team",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/{{prefix}}/api/v1/accounts/{account_id}/teams",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "{{prefix}}",
+                "api",
+                "v1",
+                "accounts",
+                "{account_id}",
+                "teams"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"string\",\n  \"description\": \"string\",\n  \"allow_auto_assign\": true\n}"
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Get a team details",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/{{prefix}}/api/v1/accounts/{account_id}/teams/{team_id}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "{{prefix}}",
+                "api",
+                "v1",
+                "accounts",
+                "{account_id}",
+                "teams",
+                "{team_id}"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Update a team",
+          "request": {
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/{{prefix}}/api/v1/accounts/{account_id}/teams/{team_id}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "{{prefix}}",
+                "api",
+                "v1",
+                "accounts",
+                "{account_id}",
+                "teams",
+                "{team_id}"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"string\",\n  \"description\": \"string\",\n  \"allow_auto_assign\": true\n}"
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Delete a team",
+          "request": {
+            "method": "DELETE",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/{{prefix}}/api/v1/accounts/{account_id}/teams/{team_id}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "{{prefix}}",
+                "api",
+                "v1",
+                "accounts",
+                "{account_id}",
+                "teams",
+                "{team_id}"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "List Agents in Team",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/{{prefix}}/api/v1/accounts/{account_id}/teams/{team_id}/team_members",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "{{prefix}}",
+                "api",
+                "v1",
+                "accounts",
+                "{account_id}",
+                "teams",
+                "{team_id}",
+                "team_members"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Add a New Agent",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/{{prefix}}/api/v1/accounts/{account_id}/teams/{team_id}/team_members",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "{{prefix}}",
+                "api",
+                "v1",
+                "accounts",
+                "{account_id}",
+                "teams",
+                "{team_id}",
+                "team_members"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"user_ids\": [\n    0\n  ]\n}"
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Update Agents in Team",
+          "request": {
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/{{prefix}}/api/v1/accounts/{account_id}/teams/{team_id}/team_members",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "{{prefix}}",
+                "api",
+                "v1",
+                "accounts",
+                "{account_id}",
+                "teams",
+                "{team_id}",
+                "team_members"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"user_ids\": [\n    0\n  ]\n}"
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Remove an Agent from Team",
+          "request": {
+            "method": "DELETE",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/{{prefix}}/api/v1/accounts/{account_id}/teams/{team_id}/team_members",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "{{prefix}}",
+                "api",
+                "v1",
+                "accounts",
+                "{account_id}",
+                "teams",
+                "{team_id}",
+                "team_members"
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Users",
+      "item": [
+        {
+          "name": "Create a User",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/{{prefix}}/platform/api/v1/users",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "{{prefix}}",
+                "platform",
+                "api",
+                "v1",
+                "users"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"string\",\n  \"display_name\": \"string\",\n  \"email\": \"string\",\n  \"password\": \"string\",\n  \"custom_attributes\": {}\n}"
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Get an user details",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/{{prefix}}/platform/api/v1/users/{id}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "{{prefix}}",
+                "platform",
+                "api",
+                "v1",
+                "users",
+                "{id}"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Update a user",
+          "request": {
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/{{prefix}}/platform/api/v1/users/{id}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "{{prefix}}",
+                "platform",
+                "api",
+                "v1",
+                "users",
+                "{id}"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"string\",\n  \"display_name\": \"string\",\n  \"email\": \"string\",\n  \"password\": \"string\",\n  \"custom_attributes\": {}\n}"
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Delete a User",
+          "request": {
+            "method": "DELETE",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/{{prefix}}/platform/api/v1/users/{id}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "{{prefix}}",
+                "platform",
+                "api",
+                "v1",
+                "users",
+                "{id}"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Get User SSO Link",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/{{prefix}}/platform/api/v1/users/{id}/login",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "{{prefix}}",
+                "platform",
+                "api",
+                "v1",
+                "users",
+                "{id}",
+                "login"
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Webhooks",
+      "item": [
+        {
+          "name": "List all webhooks",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/{{prefix}}/api/v1/accounts/{account_id}/webhooks",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "{{prefix}}",
+                "api",
+                "v1",
+                "accounts",
+                "{account_id}",
+                "webhooks"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Add a webhook",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/{{prefix}}/api/v1/accounts/{account_id}/webhooks",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "{{prefix}}",
+                "api",
+                "v1",
+                "accounts",
+                "{account_id}",
+                "webhooks"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"url\": \"string\",\n  \"name\": \"string\",\n  \"subscriptions\": [\n    \"string\"\n  ]\n}"
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Update a webhook object",
+          "request": {
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/{{prefix}}/api/v1/accounts/{account_id}/webhooks/{webhook_id}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "{{prefix}}",
+                "api",
+                "v1",
+                "accounts",
+                "{account_id}",
+                "webhooks",
+                "{webhook_id}"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"url\": \"string\",\n  \"name\": \"string\",\n  \"subscriptions\": [\n    \"string\"\n  ]\n}"
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Delete a webhook",
+          "request": {
+            "method": "DELETE",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/{{prefix}}/api/v1/accounts/{account_id}/webhooks/{webhook_id}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "{{prefix}}",
+                "api",
+                "v1",
+                "accounts",
+                "{account_id}",
+                "webhooks",
+                "{webhook_id}"
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    }
+  ],
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://localhost:8000",
+      "type": "string"
+    },
+    {
+      "key": "prefix",
+      "value": "chatwoot",
+      "type": "string"
+    }
+  ]
+}
