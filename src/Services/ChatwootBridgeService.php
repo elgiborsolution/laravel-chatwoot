@@ -25,10 +25,11 @@ class ChatwootBridgeService
 
         $url = $baseUrl . '/' . ltrim($path, '/');
 
-        // Prepare headers, removing host and adding Chatwoot token
-        $forwardHeaders = collect($headers)
+        // Prepare headers, removing host. Default api_token can be overridden by $headers.
+        $defaultHeaders = ['api_access_token' => $apiToken];
+        $forwardHeaders = collect($defaultHeaders)
+            ->merge($headers)
             ->except(['host', 'content-length', 'content-type'])
-            ->merge(['api_access_token' => $apiToken])
             ->toArray();
 
         try {
