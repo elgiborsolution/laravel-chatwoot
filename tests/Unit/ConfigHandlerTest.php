@@ -14,7 +14,7 @@ class ConfigHandlerTest extends TestCase
     use RefreshDatabase;
 
     /** @test */
-    public function it_returns_env_config_when_source_is_env()
+    public function test_it_returns_env_config_when_source_is_env()
     {
         Config::set('chatwoot.config_source', 'env');
         Config::set('chatwoot.base_url', 'https://env.chatwoot.com');
@@ -23,7 +23,7 @@ class ConfigHandlerTest extends TestCase
     }
 
     /** @test */
-    public function it_returns_db_config_when_source_is_database_and_key_exists()
+    public function test_it_returns_db_config_when_source_is_database_and_key_exists()
     {
         Config::set('chatwoot.config_source', 'database');
         Config::set('chatwoot.base_url', 'https://env.chatwoot.com');
@@ -37,7 +37,7 @@ class ConfigHandlerTest extends TestCase
     }
 
     /** @test */
-    public function it_falls_back_to_env_when_source_is_database_but_key_missing()
+    public function test_it_falls_back_to_env_when_source_is_database_but_key_missing()
     {
         Config::set('chatwoot.config_source', 'database');
         Config::set('chatwoot.base_url', 'https://env.chatwoot.com');

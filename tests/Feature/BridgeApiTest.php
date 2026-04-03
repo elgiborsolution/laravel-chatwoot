@@ -8,7 +8,7 @@ use Illuminate\Support\Facades\Http;
 class BridgeApiTest extends TestCase
 {
     /** @test */
-    public function it_bridges_requests_to_chatwoot()
+    public function test_it_bridges_requests_to_chatwoot()
     {
         Http::fake([
             'https://app.chatwoot.com/api/v1/profile' => Http::response(['name' => 'John Doe'], 200, ['X-Chatwoot-Header' => 'test']),
@@ -27,7 +27,7 @@ class BridgeApiTest extends TestCase
     }
 
     /** @test */
-    public function it_forwards_payload_and_method()
+    public function test_it_forwards_payload_and_method()
     {
         Http::fake([
             'https://app.chatwoot.com/api/v1/accounts/1/contacts' => Http::response(['id' => 123], 201),
@@ -42,7 +42,7 @@ class BridgeApiTest extends TestCase
 
         Http::assertSent(function ($request) {
             return $request->method() === 'POST' &&
-                $request['json']['name'] === 'New Contact';
+                $request->data()['name'] === 'New Contact';
         });
     }
 }

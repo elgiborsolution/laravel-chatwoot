@@ -21,5 +21,11 @@ class TestCase extends Orchestra
         $app['config']->set('chatwoot.api_token', 'test-token');
         $app['config']->set('chatwoot.prefix', 'chatwoot');
         $app['config']->set('chatwoot.config_source', 'env');
+        $app['config']->set('database.default', 'testing');
+    }
+
+    protected function defineDatabaseMigrations()
+    {
+        $this->loadMigrationsFrom(__DIR__ . '/../database/migrations');
     }
 }
