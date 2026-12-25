@@ -21,6 +21,7 @@ class TestCase extends Orchestra
         $app['config']->set('chatwoot.api_token', 'test-token');
         $app['config']->set('chatwoot.prefix', 'chatwoot');
         $app['config']->set('chatwoot.config_source', 'env');
+        $app['config']->set('app.key', 'base64:' . base64_encode(str_repeat('k', 32)));
         $app['config']->set('auth.guards.api', ['driver' => 'session', 'provider' => 'users']);
     }
 

@@ -71,8 +71,9 @@ Apps without laravel-authentication must define Gates with these names.
   `Authorization` and `Cookie` headers are never sent to Chatwoot; upstream `Set-Cookie` is dropped.
 - Errors are logged with method and path only (no payload, headers or query string).
 - Outbound calls have timeouts and are never retried.
-- With `CHATWOOT_CONFIG_SOURCE=database` the token is stored in `chatwoot_configs` in plain text;
-  restrict access to that table.
+- With `CHATWOOT_CONFIG_SOURCE=database`, `chatwoot_configs.value` is encrypted with the app key
+  (`encrypted` cast); the cache holds only ciphertext. Rotating `APP_KEY` makes stored values unreadable:
+  re-save them after a key rotation.
 - This package has no Chatwoot webhook endpoint.
 
 ## Upgrading
@@ -84,6 +85,15 @@ Apps without laravel-authentication must define Gates with these names.
 - Client headers other than `Accept`, `Accept-Language` and `api_access_token` are no longer forwarded.
 - GET requests forward the query string and no longer send a JSON body.
 - Requires PHP 8.2+ and Laravel 12 or 13.
+- `chatwoot_configs.value` is now encrypted. If you use `CHATWOOT_CONFIG_SOURCE=database`, publish and run
+  the new migration, which encrypts existing plaintext rows (safe to re-run; ciphertext is skipped):
+
+  ```bash
+  php artisan vendor:publish --tag="chatwoot-migrations"
+  php artisan migrate
+  ```
+
+  Write values only via `ChatwootConfig::set()` or the model; raw SQL writes must store ciphertext.
 
 ## Testing
 

@@ -30,3 +30,5 @@ Homestead.json
 auth.json
 
 composer.lock
+.agent/
+artifacts/
