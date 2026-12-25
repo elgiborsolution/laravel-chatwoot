@@ -13,7 +13,7 @@ class ConfigHandlerTest extends TestCase
 {
     use RefreshDatabase;
 
-    /** @test */
+    #[\PHPUnit\Framework\Attributes\Test]
     public function it_returns_env_config_when_source_is_env()
     {
         Config::set('chatwoot.config_source', 'env');
@@ -22,7 +22,7 @@ class ConfigHandlerTest extends TestCase
         $this->assertEquals('https://env.chatwoot.com', ChatwootConfig::get('base_url'));
     }
 
-    /** @test */
+    #[\PHPUnit\Framework\Attributes\Test]
     public function it_returns_db_config_when_source_is_database_and_key_exists()
     {
         Config::set('chatwoot.config_source', 'database');
@@ -36,7 +36,7 @@ class ConfigHandlerTest extends TestCase
         $this->assertEquals('https://db.chatwoot.com', ChatwootConfig::get('base_url'));
     }
 
-    /** @test */
+    #[\PHPUnit\Framework\Attributes\Test]
     public function it_falls_back_to_env_when_source_is_database_but_key_missing()
     {
         Config::set('chatwoot.config_source', 'database');

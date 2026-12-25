@@ -22,4 +22,13 @@ class ChatwootConfig extends Model
         'key',
         'value',
     ];
+
+    /**
+     * Values (API token etc.) are encrypted at rest with the app key.
+     *
+     * @var array<string, string>
+     */
+    protected $casts = [
+        'value' => 'encrypted',
+    ];
 }

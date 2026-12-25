@@ -12,9 +12,6 @@ class ChatwootServiceProvider extends ServiceProvider
     public function register(): void
     {
         $this->mergeConfigFrom(__DIR__ . '/../config/chatwoot.php', 'chatwoot');
-
-        // Bind core bridge service (will be implemented in Step 3)
-        // $this->app->singleton('chatwoot-bridge', function ($app) { ... });
     }
 
     /**
@@ -43,7 +40,7 @@ class ChatwootServiceProvider extends ServiceProvider
         $prefix = config('chatwoot.prefix', 'chatwoot');
 
         \Illuminate\Support\Facades\Route::prefix($prefix)
-            ->middleware('api')
+            ->middleware(config('chatwoot.middleware', ['api', 'auth:api']))
             ->any('{any}', [\ESolution\Chatwoot\Http\Controllers\ChatwootBridgeController::class, 'handle'])
             ->where('any', '.*');
     }
