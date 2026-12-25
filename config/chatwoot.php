@@ -24,4 +24,29 @@ return [
      * If 'database', the package will look for settings in the 'chatwoot_configs' table.
      */
     'config_source' => env('CHATWOOT_CONFIG_SOURCE', 'env'),
+
+    /**
+     * Middleware for the bridge routes. The bridge uses the server-side API token,
+     * so it must never be reachable without authentication.
+     */
+    'middleware' => ['api', 'auth:api'],
+
+    /**
+     * Abilities checked (Gate) before a request is forwarded.
+     * Set an entry to null to skip that check.
+     *  - view:         GET/HEAD requests
+     *  - send_message: POST to a .../messages endpoint
+     *  - edit:         every other write (POST/PUT/PATCH/DELETE)
+     */
+    'permissions' => [
+        'view' => 'Chatwoot.Resources.View',
+        'send_message' => 'Chatwoot.Messages.Send',
+        'edit' => 'Chatwoot.Resources.Edit',
+    ],
+
+    /**
+     * Outbound HTTP timeouts in seconds.
+     */
+    'timeout' => env('CHATWOOT_TIMEOUT', 15),
+    'connect_timeout' => env('CHATWOOT_CONNECT_TIMEOUT', 5),
 ];

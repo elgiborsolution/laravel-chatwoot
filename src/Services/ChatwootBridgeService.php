@@ -2,7 +2,6 @@
 
 namespace ESolution\Chatwoot\Services;
 
-use ESolution\Chatwoot\Services\ChatwootConfig;
 use Illuminate\Http\Client\Response;
 use Illuminate\Support\Facades\Http;
 use Illuminate\Support\Facades\Log;
@@ -13,35 +12,33 @@ class ChatwootBridgeService
      * Forward a request to Chatwoot.
      *
      * @param string $method
-     * @param string $path
-     * @param array $payload
-     * @param array $headers
+     * @param string $path    Path relative to the Chatwoot base URL (may include a query string)
+     * @param array $payload  JSON body
+     * @param array $headers  Extra headers; an `api_access_token` here overrides the configured one
      * @return Response
      */
     public function forward(string $method, string $path, array $payload = [], array $headers = []): Response
     {
-        $baseUrl = rtrim(ChatwootConfig::get('base_url'), '/');
-        $apiToken = ChatwootConfig::get('api_token');
-
+        $baseUrl = rtrim((string) ChatwootConfig::get('base_url'), '/');
         $url = $baseUrl . '/' . ltrim($path, '/');
 
-        // Prepare headers, removing host. Default api_token can be overridden by $headers.
-        $defaultHeaders = ['api_access_token' => $apiToken];
-        $forwardHeaders = collect($defaultHeaders)
+        $forwardHeaders = collect(['api_access_token' => ChatwootConfig::get('api_token')])
             ->merge($headers)
             ->except(['host', 'content-length', 'content-type'])
             ->toArray();
 
+        $options = $payload === [] ? [] : ['json' => $payload];
+
         try {
             return Http::withHeaders($forwardHeaders)
-                ->send($method, $url, [
-                    'json' => $payload,
-                ]);
+                ->timeout((int) config('chatwoot.timeout', 15))
+                ->connectTimeout((int) config('chatwoot.connect_timeout', 5))
+                ->send($method, $url, $options);
         } catch (\Exception $e) {
+            // Never log the payload or headers: they can carry tokens and customer data.
             Log::error('Chatwoot Bridge Error: ' . $e->getMessage(), [
                 'method' => $method,
-                'url' => $url,
-                'payload' => $payload,
+                'path' => strtok($path, '?'),
             ]);
 
             throw $e;

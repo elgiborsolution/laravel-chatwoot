@@ -23,6 +23,18 @@ Add these to your `.env`:
 - `CHATWOOT_BASE_URL`: Your Chatwoot instance URL.
 - `CHATWOOT_API_TOKEN`: Your API access token.
 - `CHATWOOT_PREFIX`: API prefix (default: `chatwoot`).
+- `CHATWOOT_TIMEOUT` / `CHATWOOT_CONNECT_TIMEOUT`: outbound HTTP timeouts in seconds (default `15` / `5`).
+
+Other keys in `config/chatwoot.php`:
+
+| Key | Default | Meaning |
+|-----|---------|---------|
+| `middleware` | `['api', 'auth:api']` | Middleware on the bridge route. |
+| `permissions.view` | `Chatwoot.Resources.View` | Ability for GET/HEAD/OPTIONS requests. |
+| `permissions.send_message` | `Chatwoot.Messages.Send` | Ability for `POST .../messages`. |
+| `permissions.edit` | `Chatwoot.Resources.Edit` | Ability for every other write (POST/PUT/PATCH/DELETE). |
+
+Set a permission to `null` to skip that check.
 
 ### Database Configuration
 
@@ -33,9 +45,51 @@ Run the migration first:
 php artisan migrate
 ```
 
-## Usage
+## Routes and permissions
 
-Once configured, all requests to `/{prefix}/api/v1/*` will be bridged to your Chatwoot instance. The payload, method, and headers (including `api_access_token`) will be handled automatically.
+| Method | Route | Middleware | Permission |
+|--------|-------|------------|------------|
+| GET, HEAD, OPTIONS | `/{prefix}/{any}` | `chatwoot.middleware` | `Chatwoot.Resources.View` |
+| POST | `/{prefix}/.../messages` | `chatwoot.middleware` | `Chatwoot.Messages.Send` |
+| POST, PUT, PATCH, DELETE | `/{prefix}/{any}` (anything else) | `chatwoot.middleware` | `Chatwoot.Resources.Edit` |
+
+Requests to `/{prefix}/{path}` are forwarded to `{CHATWOOT_BASE_URL}/{path}` with the query string,
+the JSON body, and the configured `api_access_token`. Create the permissions with
+[laravel-authentication](https://github.com/elgiborsolution/laravel-authentication):
+
+```bash
+php artisan authentication:sync-permissions Chatwoot.Resources.View Chatwoot.Messages.Send Chatwoot.Resources.Edit
+```
+
+Apps without laravel-authentication must define Gates with these names.
+
+## Security notes
+
+- Every bridged request runs with the server-side Chatwoot token, so the route requires
+  authentication and a permission by default. Relax only through config.
+- Only `Accept`, `Accept-Language` and `api_access_token` are forwarded from the client. The app's
+  `Authorization` and `Cookie` headers are never sent to Chatwoot; upstream `Set-Cookie` is dropped.
+- Errors are logged with method and path only (no payload, headers or query string).
+- Outbound calls have timeouts and are never retried.
+- With `CHATWOOT_CONFIG_SOURCE=database` the token is stored in `chatwoot_configs` in plain text;
+  restrict access to that table.
+- This package has no Chatwoot webhook endpoint.
+
+## Upgrading
+
+### to 2.0
+
+- The bridge route now uses `['api', 'auth:api']` and checks the permissions above. Create the
+  permissions (or Gates), or relax `chatwoot.middleware` / `chatwoot.permissions`.
+- Client headers other than `Accept`, `Accept-Language` and `api_access_token` are no longer forwarded.
+- GET requests forward the query string and no longer send a JSON body.
+- Requires PHP 8.2+ and Laravel 12 or 13.
+
+## Testing
+
+```bash
+composer test
+```
 
 ## Postman Collection
 

@@ -1,40 +1,48 @@
 {
-  "name": "elgibor-solution/laravel-chatwoot",
-  "description": "Laravel API bridge to chatwoot engine with matching paths and responses.",
-  "type": "library",
-  "license": "MIT",
-  "authors": [
-    {
-      "name": "ESolution Team",
-      "email": "team@elgibor-solution.com"
+    "name": "elgibor-solution/laravel-chatwoot",
+    "description": "Laravel API bridge to chatwoot engine with matching paths and responses.",
+    "type": "library",
+    "license": "Apache-2.0",
+    "authors": [
+        {
+            "name": "ESolution Team",
+            "email": "team@elgibor-solution.com"
+        }
+    ],
+    "require": {
+        "php": "^8.2",
+        "illuminate/auth": "^12.0|^13.0",
+        "illuminate/database": "^12.0|^13.0",
+        "illuminate/http": "^12.0|^13.0",
+        "illuminate/support": "^12.0|^13.0"
+    },
+    "require-dev": {
+        "orchestra/testbench": "^10.0|^11.0",
+        "phpunit/phpunit": "^11.5|^12.0"
+    },
+    "autoload": {
+        "psr-4": {
+            "ESolution\\Chatwoot\\": "src/"
+        }
+    },
+    "autoload-dev": {
+        "psr-4": {
+            "ESolution\\Chatwoot\\Tests\\": "tests/"
+        }
+    },
+    "extra": {
+        "laravel": {
+            "providers": [
+                "ESolution\\Chatwoot\\ChatwootServiceProvider"
+            ]
+        }
+    },
+    "minimum-stability": "stable",
+    "prefer-stable": true,
+    "scripts": {
+        "test": "phpunit"
+    },
+    "config": {
+        "sort-packages": true
     }
-  ],
-  "require": {
-    "php": "^8.1",
-    "illuminate/support": "^10.0|^11.0",
-    "illuminate/http": "^10.0|^11.0"
-  },
-  "require-dev": {
-    "orchestra/testbench": "^8.0|^9.0",
-    "phpunit/phpunit": "^10.0|^11.0"
-  },
-  "autoload": {
-    "psr-4": {
-      "ESolution\\Chatwoot\\": "src/"
-    }
-  },
-  "autoload-dev": {
-    "psr-4": {
-      "ESolution\\Chatwoot\\Tests\\": "tests/"
-    }
-  },
-  "extra": {
-    "laravel": {
-      "providers": [
-        "ESolution\\Chatwoot\\ChatwootServiceProvider"
-      ]
-    }
-  },
-  "minimum-stability": "stable",
-  "prefer-stable": true
 }
