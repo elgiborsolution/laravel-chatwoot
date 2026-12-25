@@ -87,18 +87,27 @@ class ChatwootBridgeController extends Controller
     }
 
     /**
-     * The server token may belong to several accounts: only the configured one is reachable,
-     * and the Platform API never is.
+     * The server token may belong to several accounts and its owner's profile carries the token
+     * itself: only paths under the configured account, or explicitly allow-listed paths, are bridged.
      */
     protected function assertAllowedAccount(string $path): void
     {
         $segments = explode('/', $path);
         abort_if($segments[0] === 'platform', 403);
 
+        foreach ((array) config('chatwoot.allowed_paths', []) as $pattern) {
+            // '*' matches exactly one segment
+            if (preg_match('#^' . str_replace('\\*', '[^/]+', preg_quote(trim($pattern, '/'), '#')) . '$#', $path) === 1) {
+                return;
+            }
+        }
+
         $account = (string) ChatwootConfig::get('account_id');
+        abort_unless($account !== '' && array_slice($segments, 0, 4) === ['api', 'v1', 'accounts', $account], 403);
+
         foreach ($segments as $i => $segment) {
             if ($segment === 'accounts') {
-                abort_unless($account !== '' && ($segments[$i + 1] ?? null) === $account, 403);
+                abort_unless(($segments[$i + 1] ?? null) === $account, 403);
             }
         }
     }

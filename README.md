@@ -30,6 +30,7 @@ Other keys in `config/chatwoot.php`:
 
 | Key | Default | Meaning |
 |-----|---------|---------|
+| `allowed_paths` | `[]` | Paths outside `api/v1/accounts/{account_id}/...` that may be bridged (`*` = one segment). |
 | `middleware` | `['api', 'auth:api']` | Middleware on the bridge route. |
 | `permissions.view` | `Chatwoot.Resources.View` | Ability for GET/HEAD/OPTIONS requests. |
 | `permissions.send_message` | `Chatwoot.Messages.Send` | Ability for `POST .../messages`. |
@@ -55,7 +56,9 @@ php artisan migrate
 | POST, PUT, PATCH, DELETE | `/{prefix}/{any}` (anything else) | `chatwoot.middleware` | `Chatwoot.Resources.Edit` |
 
 Paths must be plain segments (`A-Z a-z 0-9 _ . -`); percent-encoding, dot segments and empty segments
-get 404. `accounts/{id}` other than `CHATWOOT_ACCOUNT_ID` and the Platform API (`platform/*`) get 403.
+get 404. Only paths under `api/v1/accounts/{CHATWOOT_ACCOUNT_ID}/` are bridged by default; everything else
+(other accounts, `api/v1/profile`, `public/*`, the Platform API) gets 403 unless listed in `allowed_paths`
+(`platform/*` is always denied).
 Requests to `/{prefix}/{path}` are forwarded to `{CHATWOOT_BASE_URL}/{path}` with the query string,
 the JSON body, and the configured `api_access_token`. Create the permissions with
 [laravel-authentication](https://github.com/elgiborsolution/laravel-authentication):
@@ -72,6 +75,8 @@ Apps without laravel-authentication must define Gates with these names.
   authentication and a permission by default. Relax only through config.
 - The path is validated before the permission check, so it cannot be changed afterwards by encoded
   `?`, `#`, `/`, `\` or `..`. Each `{id}` in the message route matches exactly one segment.
+- Non-account paths are denied by default: `api/v1/profile` would return the server token owner's
+  access token. Do not add it to `allowed_paths`.
 - Only `Accept`, `Accept-Language` and `api_access_token` are forwarded from the client. The app's
   `Authorization` and `Cookie` headers are never sent to Chatwoot; upstream `Set-Cookie` is dropped.
 - Errors are logged with method and path only (no payload, headers or query string).
@@ -87,7 +92,8 @@ Apps without laravel-authentication must define Gates with these names.
 
 - The bridge route now uses `['api', 'auth:api']` and checks the permissions above. Create the
   permissions (or Gates), or relax `chatwoot.middleware` / `chatwoot.permissions`.
-- Set `CHATWOOT_ACCOUNT_ID`. Other accounts and the Platform API are no longer reachable, and paths with
+- Set `CHATWOOT_ACCOUNT_ID`. Only paths under `api/v1/accounts/{id}/` are bridged; list any other path you
+  need (e.g. `api/v1/accounts/*`) in `chatwoot.allowed_paths`. Other accounts and the Platform API are no longer reachable, and paths with
   percent-encoding return 404.
 - Client headers other than `Accept`, `Accept-Language` and `api_access_token` are no longer forwarded.
 - GET requests forward the query string and no longer send a JSON body.

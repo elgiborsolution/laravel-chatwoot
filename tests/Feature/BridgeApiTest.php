@@ -25,17 +25,17 @@ class BridgeApiTest extends TestCase
     public function it_bridges_requests_to_chatwoot()
     {
         Http::fake([
-            'https://app.chatwoot.com/api/v1/profile*' => Http::response(['name' => 'John Doe'], 200, ['X-Chatwoot-Header' => 'test']),
+            'https://app.chatwoot.com/api/v1/accounts/1/contacts*' => Http::response(['name' => 'John Doe'], 200, ['X-Chatwoot-Header' => 'test']),
         ]);
 
-        $response = $this->actingAs($this->user(), 'api')->get('/chatwoot/api/v1/profile?page=2');
+        $response = $this->actingAs($this->user(), 'api')->get('/chatwoot/api/v1/accounts/1/contacts?page=2');
 
         $response->assertStatus(200);
         $response->assertJson(['name' => 'John Doe']);
         $response->assertHeader('X-Chatwoot-Header', 'test');
 
         Http::assertSent(function (Request $request) {
-            return $request->url() === 'https://app.chatwoot.com/api/v1/profile?page=2'
+            return $request->url() === 'https://app.chatwoot.com/api/v1/accounts/1/contacts?page=2'
                 && $request->header('api_access_token')[0] === 'test-token';
         });
     }
@@ -100,7 +100,7 @@ class BridgeApiTest extends TestCase
         $this->granted = [];
         config(['chatwoot.permissions.view' => null]);
 
-        $this->actingAs($this->user(), 'api')->getJson('/chatwoot/api/v1/profile')->assertStatus(200);
+        $this->actingAs($this->user(), 'api')->getJson('/chatwoot/api/v1/accounts/1/contacts')->assertStatus(200);
     }
 
     #[Test]
@@ -110,7 +110,7 @@ class BridgeApiTest extends TestCase
 
         $response = $this->actingAs($this->user(), 'api')
             ->withHeaders(['Authorization' => 'Bearer app-secret', 'Cookie' => 'laravel_session=abc'])
-            ->getJson('/chatwoot/api/v1/profile');
+            ->getJson('/chatwoot/api/v1/accounts/1/contacts');
 
         $response->assertHeaderMissing('Set-Cookie');
         Http::assertSent(fn (Request $request) => ! $request->hasHeader('Authorization')
@@ -128,7 +128,7 @@ class BridgeApiTest extends TestCase
             return Http::response([], 200);
         });
 
-        $this->actingAs($this->user(), 'api')->getJson('/chatwoot/api/v1/profile')->assertStatus(200);
+        $this->actingAs($this->user(), 'api')->getJson('/chatwoot/api/v1/accounts/1/contacts')->assertStatus(200);
 
         $this->assertSame(15, $options['timeout']);
         $this->assertSame(5, $options['connect_timeout']);
@@ -205,5 +205,31 @@ class BridgeApiTest extends TestCase
             ->assertStatus(200);
 
         Http::assertSent(fn (Request $r) => $r->url() === 'https://app.chatwoot.com/api/v1/accounts/1/conversations/2/messages');
+    }
+
+    public function test_chatwoot_view_permission_cannot_read_server_token_owner_profile()
+    {
+        Http::fake(['*' => Http::response(['access_token' => 'server-owner-token'], 200)]);
+        $this->granted = ['Chatwoot.Resources.View'];
+
+        $this->actingAs($this->user(), 'api')->getJson('/chatwoot/api/v1/profile')
+            ->assertStatus(403)
+            ->assertDontSee('server-owner-token');
+        $this->actingAs($this->user(), 'api')->getJson('/chatwoot/public/api/v1/inboxes/x')->assertStatus(403);
+
+        Http::assertNothingSent();
+    }
+
+    #[Test]
+    public function non_account_paths_are_bridged_only_when_allow_listed()
+    {
+        Http::fake(['*' => Http::response([], 200)]);
+        config(['chatwoot.allowed_paths' => ['public/api/v1/inboxes/*/contacts']]);
+
+        $this->actingAs($this->user(), 'api')->getJson('/chatwoot/public/api/v1/inboxes/abc/contacts')->assertStatus(200);
+        $this->actingAs($this->user(), 'api')->getJson('/chatwoot/public/api/v1/inboxes/a/b/contacts')->assertStatus(403);
+        $this->actingAs($this->user(), 'api')->getJson('/chatwoot/api/v1/profile')->assertStatus(403);
+
+        Http::assertSentCount(1);
     }
 }

@@ -20,6 +20,13 @@ return [
     'account_id' => env('CHATWOOT_ACCOUNT_ID'),
 
     /**
+     * Paths outside api/v1/accounts/{account_id}/... are denied unless listed here
+     * (relative to the base URL, '*' = exactly one segment), e.g. 'api/v1/accounts/*'.
+     * Never list 'api/v1/profile': it returns the server token owner's access token.
+     */
+    'allowed_paths' => [],
+
+    /**
      * The API prefix for the bridged routes.
      * Example: 'chatwoot' will make routes available at /chatwoot/api/v1/...
      */
