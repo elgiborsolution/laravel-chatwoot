@@ -151,4 +151,59 @@ class BridgeApiTest extends TestCase
             return ! str_contains(json_encode($context), 'secret@example.com') && ! array_key_exists('payload', $context);
         })->once();
     }
+
+    public static function smuggledPaths(): array
+    {
+        return [
+            'encoded ?' => ['/chatwoot/api/v1/accounts/1/contacts%3Fx=/conversations/2/messages'],
+            'encoded #' => ['/chatwoot/api/v1/accounts/1/contacts%23/conversations/2/messages'],
+            'encoded /' => ['/chatwoot/api/v1/accounts/1/contacts%2Fx/conversations/2/messages'],
+            'encoded ..' => ['/chatwoot/api/v1/accounts/1/conversations/2/messages/%2E%2E/%2E%2E/%2E%2E/contacts/conversations/2/messages'],
+            'double encoded' => ['/chatwoot/api/v1/accounts/1/contacts%253F/conversations/2/messages'],
+            'backslash' => ['/chatwoot/api/v1/accounts/1/contacts%5C/conversations/2/messages'],
+            'empty segment' => ['/chatwoot/api/v1/accounts/1//conversations/2/messages'],
+            'extra segment in *' => ['/chatwoot/api/v1/accounts/1/contacts/9/conversations/2/messages'],
+        ];
+    }
+
+    #[Test]
+    #[\PHPUnit\Framework\Attributes\DataProvider('smuggledPaths')]
+    public function send_permission_cannot_reach_other_endpoints($uri)
+    {
+        Http::fake();
+        $this->granted = ['Chatwoot.Messages.Send'];
+
+        $status = $this->actingAs($this->user(), 'api')->postJson($uri, ['content' => 'hi'])->status();
+
+        $this->assertContains($status, [403, 404]);
+        Http::assertNothingSent();
+    }
+
+    #[Test]
+    public function other_accounts_and_the_platform_api_are_rejected()
+    {
+        Http::fake();
+
+        $this->actingAs($this->user(), 'api')->getJson('/chatwoot/api/v1/accounts/2/contacts')->assertStatus(403);
+        $this->actingAs($this->user(), 'api')->getJson('/chatwoot/api/v1/accounts')->assertStatus(403);
+        $this->actingAs($this->user(), 'api')->getJson('/chatwoot/platform/api/v1/users/1')->assertStatus(403);
+
+        config(['chatwoot.account_id' => null]);
+        $this->actingAs($this->user(), 'api')->getJson('/chatwoot/api/v1/accounts/1/contacts')->assertStatus(403);
+
+        Http::assertNothingSent();
+    }
+
+    #[Test]
+    public function the_send_permission_reaches_the_messages_endpoint()
+    {
+        Http::fake(['*' => Http::response(['id' => 1], 200)]);
+        $this->granted = ['Chatwoot.Messages.Send'];
+
+        $this->actingAs($this->user(), 'api')
+            ->postJson('/chatwoot/api/v1/accounts/1/conversations/2/messages', ['content' => 'hi'])
+            ->assertStatus(200);
+
+        Http::assertSent(fn (Request $r) => $r->url() === 'https://app.chatwoot.com/api/v1/accounts/1/conversations/2/messages');
+    }
 }

@@ -3,6 +3,7 @@
 namespace ESolution\Chatwoot\Http\Controllers;
 
 use ESolution\Chatwoot\Services\ChatwootBridgeService;
+use ESolution\Chatwoot\Services\ChatwootConfig;
 use Illuminate\Http\Request;
 use Illuminate\Routing\Controller;
 use Illuminate\Support\Facades\Gate;
@@ -34,8 +35,10 @@ class ChatwootBridgeController extends Controller
     public function handle(Request $request, string $any)
     {
         $method = $request->method();
-        $path = ltrim($any, '/');
+        $path = $any;
 
+        $this->assertSafePath($request, $path);
+        $this->assertAllowedAccount($path);
         $this->authorizeRequest($method, $path);
 
         if ($query = $request->getQueryString()) {
@@ -59,12 +62,44 @@ class ChatwootBridgeController extends Controller
     {
         $key = match (true) {
             in_array($method, ['GET', 'HEAD', 'OPTIONS'], true) => 'view',
-            $method === 'POST' && preg_match('#/messages/?$#', $path) === 1 => 'send_message',
+            $method === 'POST' && preg_match('#^api/v1/accounts/[^/]+/conversations/[^/]+/messages$#', $path) === 1 => 'send_message',
             default => 'edit',
         };
 
         if ($ability = config("chatwoot.permissions.$key")) {
             Gate::authorize($ability);
+        }
+    }
+
+    /**
+     * Laravel decodes {any}; reject anything that could change the upstream target after the
+     * permission check (encoded ?, #, /, \, dot segments, empty segments).
+     */
+    protected function assertSafePath(Request $request, string $path): void
+    {
+        $raw = (string) parse_url($request->getRequestUri(), PHP_URL_PATH);
+
+        $ok = ! str_contains($raw, '%')
+            && preg_match('#^[A-Za-z0-9_.\-]+(/[A-Za-z0-9_.\-]+)*$#', $path) === 1
+            && ! array_intersect(explode('/', $path), ['.', '..']);
+
+        abort_unless($ok, 404);
+    }
+
+    /**
+     * The server token may belong to several accounts: only the configured one is reachable,
+     * and the Platform API never is.
+     */
+    protected function assertAllowedAccount(string $path): void
+    {
+        $segments = explode('/', $path);
+        abort_if($segments[0] === 'platform', 403);
+
+        $account = (string) ChatwootConfig::get('account_id');
+        foreach ($segments as $i => $segment) {
+            if ($segment === 'accounts') {
+                abort_unless($account !== '' && ($segments[$i + 1] ?? null) === $account, 403);
+            }
         }
     }
 }

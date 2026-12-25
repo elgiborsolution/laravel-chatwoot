@@ -14,6 +14,12 @@ return [
     'api_token' => env('CHATWOOT_API_TOKEN'),
 
     /**
+     * The only Chatwoot account id reachable through the bridge. Requests to any other
+     * accounts/{id} path (or with this unset) are rejected with 403.
+     */
+    'account_id' => env('CHATWOOT_ACCOUNT_ID'),
+
+    /**
      * The API prefix for the bridged routes.
      * Example: 'chatwoot' will make routes available at /chatwoot/api/v1/...
      */
