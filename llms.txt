@@ -1,0 +1,19 @@
+# elgibor-solution/laravel-chatwoot
+
+> Laravel package that exposes an authenticated, permission-guarded catch-all route (`/{prefix}/{path}`) which forwards requests to one Chatwoot account's REST API using a server-side API token, returning Chatwoot's status and body unchanged. Settings come from env/config or, optionally, an encrypted `chatwoot_configs` table.
+
+- Abilities: `Chatwoot.Resources.View` (GET/HEAD/OPTIONS), `Chatwoot.Messages.Send` (POST .../conversations/{id}/messages), `Chatwoot.Resources.Edit` (other writes).
+- Only paths under `api/v1/accounts/{CHATWOOT_ACCOUNT_ID}/` are bridged unless allow-listed; `platform/*` is always denied.
+- No events, no webhook endpoint, no facade.
+
+## Docs
+
+- [README](https://github.com/elgiborsolution/laravel-chatwoot/blob/main/README.md): install, config, routes, security notes, upgrading
+- [AGENTS.md](https://github.com/elgiborsolution/laravel-chatwoot/blob/main/AGENTS.md): concise reference for developers and AI agents
+- [CHANGELOG](https://github.com/elgiborsolution/laravel-chatwoot/blob/main/CHANGELOG.md): release history
+- [config/chatwoot.php](https://github.com/elgiborsolution/laravel-chatwoot/blob/main/config/chatwoot.php): all config keys
+
+## Optional
+
+- [Postman collection](https://github.com/elgiborsolution/laravel-chatwoot/blob/main/postman/chatwoot_api.postman_collection.json)
+- [Postman collection (full)](https://github.com/elgiborsolution/laravel-chatwoot/blob/main/postman/chatwoot_api_full.postman_collection.json)
