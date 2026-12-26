@@ -31,7 +31,7 @@
     "info": {
         "description": "Laravel API bridge to chatwoot engine with matching paths and responses.",
         "title": "elgibor-solution/laravel-chatwoot",
-        "version": "2.x"
+        "version": "3.x"
     },
     "openapi": "3.1.2",
     "paths": {
@@ -61,7 +61,7 @@
                                 }
                             }
                         },
-                        "description": "Chatwoot response body, passed through with Chatwoot's status code."
+                        "description": "Chatwoot response body, passed through with Chatwoot's status code (never enveloped)."
                     },
                     "401": {
                         "$ref": "#/components/responses/AuthenticationException"
@@ -100,7 +100,7 @@
                                 }
                             }
                         },
-                        "description": "Malformed path (percent-encoding, dot or empty segments)."
+                        "description": "Malformed path (percent-encoding, dot or empty segments). With `ELGIBOR_RESPONSE_ENVELOPE=true`: the envelope `{status, message, data, errors}`."
                     }
                 },
                 "summary": "Forward a request to the Chatwoot REST API",
@@ -134,7 +134,7 @@
                                 }
                             }
                         },
-                        "description": "Chatwoot response body, passed through with Chatwoot's status code."
+                        "description": "Chatwoot response body, passed through with Chatwoot's status code (never enveloped)."
                     },
                     "401": {
                         "$ref": "#/components/responses/AuthenticationException"
@@ -173,7 +173,7 @@
                                 }
                             }
                         },
-                        "description": "Malformed path (percent-encoding, dot or empty segments)."
+                        "description": "Malformed path (percent-encoding, dot or empty segments). With `ELGIBOR_RESPONSE_ENVELOPE=true`: the envelope `{status, message, data, errors}`."
                     }
                 },
                 "summary": "Forward a request to the Chatwoot REST API",
@@ -207,7 +207,7 @@
                                 }
                             }
                         },
-                        "description": "Chatwoot response body, passed through with Chatwoot's status code."
+                        "description": "Chatwoot response body, passed through with Chatwoot's status code (never enveloped)."
                     },
                     "401": {
                         "$ref": "#/components/responses/AuthenticationException"
@@ -246,7 +246,7 @@
                                 }
                             }
                         },
-                        "description": "Malformed path (percent-encoding, dot or empty segments)."
+                        "description": "Malformed path (percent-encoding, dot or empty segments). With `ELGIBOR_RESPONSE_ENVELOPE=true`: the envelope `{status, message, data, errors}`."
                     }
                 },
                 "summary": "Forward a request to the Chatwoot REST API",
@@ -280,7 +280,7 @@
                                 }
                             }
                         },
-                        "description": "Chatwoot response body, passed through with Chatwoot's status code."
+                        "description": "Chatwoot response body, passed through with Chatwoot's status code (never enveloped)."
                     },
                     "401": {
                         "$ref": "#/components/responses/AuthenticationException"
@@ -319,7 +319,7 @@
                                 }
                             }
                         },
-                        "description": "Malformed path (percent-encoding, dot or empty segments)."
+                        "description": "Malformed path (percent-encoding, dot or empty segments). With `ELGIBOR_RESPONSE_ENVELOPE=true`: the envelope `{status, message, data, errors}`."
                     }
                 },
                 "summary": "Forward a request to the Chatwoot REST API",
@@ -353,7 +353,7 @@
                                 }
                             }
                         },
-                        "description": "Chatwoot response body, passed through with Chatwoot's status code."
+                        "description": "Chatwoot response body, passed through with Chatwoot's status code (never enveloped)."
                     },
                     "401": {
                         "$ref": "#/components/responses/AuthenticationException"
@@ -392,7 +392,7 @@
                                 }
                             }
                         },
-                        "description": "Malformed path (percent-encoding, dot or empty segments)."
+                        "description": "Malformed path (percent-encoding, dot or empty segments). With `ELGIBOR_RESPONSE_ENVELOPE=true`: the envelope `{status, message, data, errors}`."
                     }
                 },
                 "summary": "Forward a request to the Chatwoot REST API",

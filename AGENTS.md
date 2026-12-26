@@ -6,9 +6,8 @@ Authenticated, permission-guarded HTTP bridge from a Laravel app to one Chatwoot
 
 ```bash
 composer require elgibor-solution/laravel-chatwoot
-php artisan vendor:publish --tag=chatwoot-config       # optional, config/chatwoot.php
-php artisan vendor:publish --tag=chatwoot-migrations   # only if CHATWOOT_CONFIG_SOURCE=database
-php artisan migrate
+php artisan chatwoot:install                     # publishes chatwoot-config; --database-config adds chatwoot-migrations; --force overwrites
+php artisan migrate                              # only if CHATWOOT_CONFIG_SOURCE=database
 ```
 
 - Migrations are **publish-only** (the provider does not call `loadMigrationsFrom`). They are only needed
@@ -16,7 +15,8 @@ php artisan migrate
 - Required env: `CHATWOOT_BASE_URL`, `CHATWOOT_API_TOKEN`, `CHATWOOT_ACCOUNT_ID` (without it every
   `accounts/{id}` path returns 403). Optional: `CHATWOOT_PREFIX` (default `chatwoot`),
   `CHATWOOT_CONFIG_SOURCE` (`env`|`database`), `CHATWOOT_TIMEOUT` (15), `CHATWOOT_CONNECT_TIMEOUT` (5).
-- Provider `ESolution\Chatwoot\ChatwootServiceProvider` is auto-discovered.
+- Provider `ESolution\Chatwoot\ChatwootServiceProvider` is auto-discovered. Requires PHP ^8.3, Laravel 12/13 and
+  `elgibor-solution/laravel-support` ^1.0 (its provider is auto-discovered too).
 
 ## Public API
 
@@ -27,9 +27,10 @@ php artisan migrate
   read/write settings. With `config_source = database`, a `chatwoot_configs` row wins over `config('chatwoot.*')`;
   the cache (1 h, key `chatwoot_config_enc_{key}`) holds ciphertext only. `set()` clears the cache entry.
 - `ESolution\Chatwoot\Models\ChatwootConfig` (table `chatwoot_configs`, `key` unique, `value` with `encrypted` cast).
-- No facade, no artisan commands.
+- No facade. One artisan command: `chatwoot:install [--database-config] [--force]` (idempotent).
 
-Routes (one catch-all, `Route::any('{prefix}/{any}')`, middleware `chatwoot.middleware`; OpenAPI spec: `docs/openapi.json`):
+Routes (one catch-all `Route::any('{any}')` registered with `PackageRoutes::api('chatwoot', ...)`, prefix
+`chatwoot.routes.prefix`, middleware `chatwoot.routes.middleware`; OpenAPI spec: `docs/openapi.json`):
 
 | Method | Path | Ability (config key) | Purpose |
 |---|---|---|---|
@@ -46,6 +47,11 @@ Request pipeline (`ChatwootBridgeController::handle`), in this order:
    `Accept`, `Accept-Language`, `api_access_token` client headers are forwarded. Response status/body are returned;
    `Set-Cookie`, `Transfer-Encoding`, `Content-Encoding`, `Content-Length`, `Connection` are dropped.
 
+Responses: upstream responses are passed through unchanged in both envelope modes. The package's own errors
+(401/403/404/500) are Laravel's default bodies when `ELGIBOR_RESPONSE_ENVELOPE` is off (default, byte-identical to
+2.x, golden test `tests/Feature/LegacyResponsesTest.php`) and laravel-support's envelope when on (rendered by
+laravel-support because the route is an `api()` route; the controller has no envelope code).
+
 ## Config (`config/chatwoot.php`)
 
 | Key | Meaning |
@@ -54,11 +60,15 @@ Request pipeline (`ChatwootBridgeController::handle`), in this order:
 | `api_token` | Server-side Chatwoot API token sent as `api_access_token`. |
 | `account_id` | The only Chatwoot account reachable through the bridge. |
 | `allowed_paths` | Extra bridgeable paths outside the account (`*` = one segment). Default `[]`. Never add `api/v1/profile`. |
-| `prefix` | Route prefix (default `chatwoot`). |
+| `routes.enabled` | `false` registers no route (default `true`). |
+| `routes.prefix` | Route prefix (`CHATWOOT_PREFIX`, default `chatwoot`); required while enabled. |
+| `routes.middleware` | Route middleware, default `['api', 'auth:api']`. |
 | `config_source` | `env` (default) or `database` (`chatwoot_configs` rows override). |
-| `middleware` | Route middleware, default `['api', 'auth:api']`. |
 | `permissions` | Map `view` / `send_message` / `edit` → ability; `null` skips that check. |
 | `timeout`, `connect_timeout` | Outbound HTTP timeouts in seconds (15 / 5). |
+
+Removed in 3.0 (`LegacyConfig::assertAbsent()` in `boot()`; customized values throw `LegacyConfigException`):
+top-level `prefix`, `middleware`.
 
 ## Permissions
 
@@ -95,6 +105,7 @@ For `config_source = database`, set `app.key` and run the package migrations (se
 - Never log payloads, headers or query strings (tokens / customer data). Outbound calls have timeouts and are not retried.
 - `chatwoot_configs.value` is encrypted at rest (`encrypted` cast); the cache stores ciphertext only. Write via
   `ChatwootConfig::set()` or the model, never raw SQL plaintext.
+- Both envelope modes: off = byte-identical legacy responses; upstream responses are never enveloped.
 - Permissions are 3-segment `Module.Resource.Action`.
 - Released migrations are immutable: schema/data changes go in a new migration that is safe to re-run.
 
@@ -103,8 +114,11 @@ For `config_source = database`, set `app.key` and run the package migrations (se
 - `composer install`, then `composer test` (PHPUnit + Orchestra Testbench),
   `composer validate --strict`, `composer audit`.
 - `composer openapi` regenerates `docs/openapi.json` (dedoc/scramble via Testbench, `tools/openapi.php`); `composer openapi:check` fails if it is stale (CI, PHP 8.4/Laravel 13 cell). Rerun after changing routes, controllers, validation rules or models.
-- Tests: `tests/Feature/BridgeApiTest.php` (bridge, auth, path/account rules), `tests/Unit/` (config + encrypt migration).
-- CI (`.github/workflows/ci.yml`): PHP 8.3 / Laravel 12 (testbench ^10) and PHP 8.4 / Laravel 13 (testbench ^11);
-  runs validate, audit, test (plus `composer openapi:check` on PHP 8.4 / Laravel 13).
+- `composer analyse`: PHPStan level 5 with `phpstan-baseline.neon` (regenerate the baseline only for old code).
+- Tests: `tests/Feature/BridgeApiTest.php` (bridge, auth, path/account rules), `tests/Feature/LegacyResponsesTest.php`
+  (golden 2.1.0 responses, both envelope modes; re-record only with `RECORD_LEGACY=1`), `tests/Feature/UpgradeTest.php`
+  (LegacyConfig, routes config, install), `tests/Unit/` (config + encrypt migration).
+- CI (`.github/workflows/ci.yml`): PHP 8.3/8.4 × Laravel 12/13; runs validate, audit, test; the 8.4/13 cell also
+  runs `composer openapi:check`, `composer analyse` and `vendor/bin/esol-lint readme README.md`.
 - Versioning: SemVer, tags without prefix (`2.0.0`). Every change gets a CHANGELOG.md entry (Keep a Changelog);
-  breaking changes → next major plus an "Upgrading" note in README.
+  breaking changes → next major plus a section in UPGRADE.md (README "Upgrading" links to it).

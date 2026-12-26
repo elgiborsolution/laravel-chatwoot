@@ -32,3 +32,5 @@ auth.json
 composer.lock
 .agent/
 artifacts/
+
+.phpstan.cache/

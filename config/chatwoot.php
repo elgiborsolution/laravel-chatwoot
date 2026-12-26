@@ -27,22 +27,23 @@ return [
     'allowed_paths' => [],
 
     /**
-     * The API prefix for the bridged routes.
-     * Example: 'chatwoot' will make routes available at /chatwoot/api/v1/...
-     */
-    'prefix' => env('CHATWOOT_PREFIX', 'chatwoot'),
-
-    /**
      * Configuration source: 'env' or 'database'.
      * If 'database', the package will look for settings in the 'chatwoot_configs' table.
      */
     'config_source' => env('CHATWOOT_CONFIG_SOURCE', 'env'),
 
     /**
-     * Middleware for the bridge routes. The bridge uses the server-side API token,
-     * so it must never be reachable without authentication.
+     * Bridge route (elgibor-solution/laravel-support PackageRoutes::api()).
+     *  - enabled:    false registers no route
+     *  - prefix:     'chatwoot' makes the bridge available at /chatwoot/api/v1/...
+     *  - middleware: the bridge uses the server-side API token, so it must never be
+     *                reachable without authentication.
      */
-    'middleware' => ['api', 'auth:api'],
+    'routes' => [
+        'enabled' => true,
+        'prefix' => env('CHATWOOT_PREFIX', 'chatwoot'),
+        'middleware' => ['api', 'auth:api'],
+    ],
 
     /**
      * Abilities checked (Gate) before a request is forwarded.

@@ -2,6 +2,24 @@
 
 All notable changes to this project are documented here. Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
+## [3.0.0] - 2026-12-26
+
+### Breaking
+See [UPGRADE.md](UPGRADE.md#from-2x-to-30).
+- Route config moved into `routes` (`enabled`, `prefix`, `middleware`); top-level `prefix` and `middleware` removed.
+  Customized old values throw `LegacyConfigException` (maintenance commands only warn). Default URL, middleware and
+  route name unchanged; `CHATWOOT_PREFIX` unchanged.
+- Requires PHP ^8.3 and `elgibor-solution/laravel-support` ^1.0.
+
+### Added
+- Optional response envelope (`ELGIBOR_RESPONSE_ENVELOPE=true`, laravel-support): the package's own errors use
+  `{status, message, data, errors}`. Off by default (byte-identical to 2.1.0, golden tests); Chatwoot's responses are
+  passed through unchanged in both modes.
+- `routes.enabled` (false registers no route).
+- `php artisan chatwoot:install [--database-config] [--force]`.
+- UPGRADE.md, PHPStan level 5 (`composer analyse`, baseline), README lint, Dependabot, CODEOWNERS; CI runs
+  PHP 8.3/8.4 × Laravel 12/13.
+
 ## [2.1.0] - 2026-12-26
 
 ### Added

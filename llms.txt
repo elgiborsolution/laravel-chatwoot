@@ -4,12 +4,14 @@
 
 - Abilities: `Chatwoot.Resources.View` (GET/HEAD/OPTIONS), `Chatwoot.Messages.Send` (POST .../conversations/{id}/messages), `Chatwoot.Resources.Edit` (other writes).
 - Only paths under `api/v1/accounts/{CHATWOOT_ACCOUNT_ID}/` are bridged unless allow-listed; `platform/*` is always denied.
-- No events, no webhook endpoint, no facade.
+- No events, no webhook endpoint, no facade. `php artisan chatwoot:install` publishes the config.
+- Route config `chatwoot.routes` (`enabled`, `prefix`, `middleware`) via elgibor-solution/laravel-support; `ELGIBOR_RESPONSE_ENVELOPE=true` envelopes the package's own errors, upstream responses always pass through.
 
 ## Docs
 
 - [README](https://github.com/elgiborsolution/laravel-chatwoot/blob/main/README.md): install, config, routes, security notes, upgrading
 - [AGENTS.md](https://github.com/elgiborsolution/laravel-chatwoot/blob/main/AGENTS.md): concise reference for developers and AI agents
+- [UPGRADE.md](https://github.com/elgiborsolution/laravel-chatwoot/blob/main/UPGRADE.md): step-by-step upgrade per major
 - [CHANGELOG](https://github.com/elgiborsolution/laravel-chatwoot/blob/main/CHANGELOG.md): release history
 - [OpenAPI](https://github.com/elgiborsolution/laravel-chatwoot/blob/main/docs/openapi.json): OpenAPI 3.1 spec of every route with request/response schemas and required permission (`x-permission`)
 - [config/chatwoot.php](https://github.com/elgiborsolution/laravel-chatwoot/blob/main/config/chatwoot.php): all config keys
