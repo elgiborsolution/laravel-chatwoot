@@ -1,0 +1,42 @@
+{
+    "unauthenticated_401": {
+        "status": 401,
+        "body": "{\"message\":\"Unauthenticated.\"}"
+    },
+    "upstream_get_200": {
+        "status": 200,
+        "body": "{\"payload\":[{\"id\":7,\"name\":\"Ana\"}]}"
+    },
+    "upstream_post_201": {
+        "status": 201,
+        "body": "{\"id\":99,\"content\":\"hi\"}"
+    },
+    "upstream_422": {
+        "status": 422,
+        "body": "{\"message\":\"Resource could not be found\",\"errors\":[\"x\"]}"
+    },
+    "upstream_text_200": {
+        "status": 200,
+        "body": "plain text"
+    },
+    "permission_403": {
+        "status": 403,
+        "body": "{\n    \"message\": \"This action is unauthorized.\"\n}"
+    },
+    "other_account_403": {
+        "status": 403,
+        "body": "{\n    \"message\": \"\"\n}"
+    },
+    "platform_403": {
+        "status": 403,
+        "body": "{\n    \"message\": \"\"\n}"
+    },
+    "malformed_path_404": {
+        "status": 404,
+        "body": "{\n    \"message\": \"\"\n}"
+    },
+    "upstream_down_500": {
+        "status": 500,
+        "body": "{\n    \"message\": \"Server Error\"\n}"
+    }
+}
