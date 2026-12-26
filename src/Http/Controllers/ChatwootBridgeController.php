@@ -43,9 +43,9 @@ class ChatwootBridgeController extends Controller
      * @return \Illuminate\Http\Response
      */
     #[PathParameter('any', 'Chatwoot API path, e.g. `api/v1/accounts/1/conversations`.', example: 'api/v1/accounts/1/conversations')]
-    #[Response(200, 'Chatwoot response body, passed through with Chatwoot\'s status code.', type: 'array<string, mixed>')]
+    #[Response(200, 'Chatwoot response body, passed through with Chatwoot\'s status code (never enveloped).', type: 'array<string, mixed>')]
     #[Response(403, 'Permission denied, or path outside the configured account / `allowed_paths`.', type: 'array{message: string}')]
-    #[Response(404, 'Malformed path (percent-encoding, dot or empty segments).', type: 'array{message: string}')]
+    #[Response(404, 'Malformed path (percent-encoding, dot or empty segments). With `ELGIBOR_RESPONSE_ENVELOPE=true`: the envelope `{status, message, data, errors}`.', type: 'array{message: string}')]
     public function handle(Request $request, string $any)
     {
         $method = $request->method();
