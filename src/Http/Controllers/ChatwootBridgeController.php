@@ -2,6 +2,8 @@
 
 namespace ESolution\Chatwoot\Http\Controllers;
 
+use Dedoc\Scramble\Attributes\PathParameter;
+use Dedoc\Scramble\Attributes\Response;
 use ESolution\Chatwoot\Services\ChatwootBridgeService;
 use ESolution\Chatwoot\Services\ChatwootConfig;
 use Illuminate\Http\Request;
@@ -27,11 +29,23 @@ class ChatwootBridgeController extends Controller
     }
 
     /**
-     * Handle the bridged request.
+     * Forward a request to the Chatwoot REST API.
+     *
+     * Bridges `{prefix}/{any}` to `{CHATWOOT_BASE_URL}/{any}` with the server-side API token; the query
+     * string and (for non-GET requests) the body are forwarded unchanged, and Chatwoot's status and body are
+     * returned unchanged. Only paths under `api/v1/accounts/{CHATWOOT_ACCOUNT_ID}/` (or listed in
+     * `chatwoot.allowed_paths`) are bridged: other paths return 403, malformed paths 404.
+     * Permissions (`chatwoot.permissions`): GET `Chatwoot.Resources.View`; POST to
+     * `api/v1/accounts/{account}/conversations/{id}/messages` `Chatwoot.Messages.Send`; every other write
+     * `Chatwoot.Resources.Edit`.
      *
      * @param Request $request
      * @return \Illuminate\Http\Response
      */
+    #[PathParameter('any', 'Chatwoot API path, e.g. `api/v1/accounts/1/conversations`.', example: 'api/v1/accounts/1/conversations')]
+    #[Response(200, 'Chatwoot response body, passed through with Chatwoot\'s status code.', type: 'array<string, mixed>')]
+    #[Response(403, 'Permission denied, or path outside the configured account / `allowed_paths`.', type: 'array{message: string}')]
+    #[Response(404, 'Malformed path (percent-encoding, dot or empty segments).', type: 'array{message: string}')]
     public function handle(Request $request, string $any)
     {
         $method = $request->method();
