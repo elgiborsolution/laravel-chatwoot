@@ -1,0 +1,411 @@
+{
+    "components": {
+        "responses": {
+            "AuthenticationException": {
+                "content": {
+                    "application/json": {
+                        "schema": {
+                            "properties": {
+                                "message": {
+                                    "description": "Error overview.",
+                                    "type": "string"
+                                }
+                            },
+                            "required": [
+                                "message"
+                            ],
+                            "type": "object"
+                        }
+                    }
+                },
+                "description": "Unauthenticated"
+            }
+        },
+        "securitySchemes": {
+            "bearerAuth": {
+                "scheme": "bearer",
+                "type": "http"
+            }
+        }
+    },
+    "info": {
+        "description": "Laravel API bridge to chatwoot engine with matching paths and responses.",
+        "title": "elgibor-solution/laravel-chatwoot",
+        "version": "2.x"
+    },
+    "openapi": "3.1.2",
+    "paths": {
+        "/chatwoot/{any}": {
+            "delete": {
+                "description": "Bridges `{prefix}/{any}` to `{CHATWOOT_BASE_URL}/{any}` with the server-side API token; the query\nstring and (for non-GET requests) the body are forwarded unchanged, and Chatwoot's status and body are\nreturned unchanged. Only paths under `api/v1/accounts/{CHATWOOT_ACCOUNT_ID}/` (or listed in\n`chatwoot.allowed_paths`) are bridged: other paths return 403, malformed paths 404.\nPermissions (`chatwoot.permissions`): GET `Chatwoot.Resources.View`; POST to\n`api/v1/accounts/{account}/conversations/{id}/messages` `Chatwoot.Messages.Send`; every other write\n`Chatwoot.Resources.Edit`.\n\nRequires permission: `Chatwoot.Resources.Edit`.",
+                "operationId": "eSolution.chatwoot.chatwootBridge.handle_4",
+                "parameters": [
+                    {
+                        "description": "Chatwoot API path, e.g. `api/v1/accounts/1/conversations`.",
+                        "example": "api/v1/accounts/1/conversations",
+                        "in": "path",
+                        "name": "any",
+                        "required": true,
+                        "schema": {
+                            "type": "string"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "additionalProperties": {},
+                                    "type": "object"
+                                }
+                            }
+                        },
+                        "description": "Chatwoot response body, passed through with Chatwoot's status code."
+                    },
+                    "401": {
+                        "$ref": "#/components/responses/AuthenticationException"
+                    },
+                    "403": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "properties": {
+                                        "message": {
+                                            "type": "string"
+                                        }
+                                    },
+                                    "required": [
+                                        "message"
+                                    ],
+                                    "type": "object"
+                                }
+                            }
+                        },
+                        "description": "Permission denied, or path outside the configured account / `allowed_paths`."
+                    },
+                    "404": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "properties": {
+                                        "message": {
+                                            "type": "string"
+                                        }
+                                    },
+                                    "required": [
+                                        "message"
+                                    ],
+                                    "type": "object"
+                                }
+                            }
+                        },
+                        "description": "Malformed path (percent-encoding, dot or empty segments)."
+                    }
+                },
+                "summary": "Forward a request to the Chatwoot REST API",
+                "tags": [
+                    "ChatwootBridge"
+                ],
+                "x-permission": "Chatwoot.Resources.Edit"
+            },
+            "get": {
+                "description": "Bridges `{prefix}/{any}` to `{CHATWOOT_BASE_URL}/{any}` with the server-side API token; the query\nstring and (for non-GET requests) the body are forwarded unchanged, and Chatwoot's status and body are\nreturned unchanged. Only paths under `api/v1/accounts/{CHATWOOT_ACCOUNT_ID}/` (or listed in\n`chatwoot.allowed_paths`) are bridged: other paths return 403, malformed paths 404.\nPermissions (`chatwoot.permissions`): GET `Chatwoot.Resources.View`; POST to\n`api/v1/accounts/{account}/conversations/{id}/messages` `Chatwoot.Messages.Send`; every other write\n`Chatwoot.Resources.Edit`.\n\nRequires permission: `Chatwoot.Resources.View`.",
+                "operationId": "eSolution.chatwoot.chatwootBridge.handle_0",
+                "parameters": [
+                    {
+                        "description": "Chatwoot API path, e.g. `api/v1/accounts/1/conversations`.",
+                        "example": "api/v1/accounts/1/conversations",
+                        "in": "path",
+                        "name": "any",
+                        "required": true,
+                        "schema": {
+                            "type": "string"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "additionalProperties": {},
+                                    "type": "object"
+                                }
+                            }
+                        },
+                        "description": "Chatwoot response body, passed through with Chatwoot's status code."
+                    },
+                    "401": {
+                        "$ref": "#/components/responses/AuthenticationException"
+                    },
+                    "403": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "properties": {
+                                        "message": {
+                                            "type": "string"
+                                        }
+                                    },
+                                    "required": [
+                                        "message"
+                                    ],
+                                    "type": "object"
+                                }
+                            }
+                        },
+                        "description": "Permission denied, or path outside the configured account / `allowed_paths`."
+                    },
+                    "404": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "properties": {
+                                        "message": {
+                                            "type": "string"
+                                        }
+                                    },
+                                    "required": [
+                                        "message"
+                                    ],
+                                    "type": "object"
+                                }
+                            }
+                        },
+                        "description": "Malformed path (percent-encoding, dot or empty segments)."
+                    }
+                },
+                "summary": "Forward a request to the Chatwoot REST API",
+                "tags": [
+                    "ChatwootBridge"
+                ],
+                "x-permission": "Chatwoot.Resources.View"
+            },
+            "patch": {
+                "description": "Bridges `{prefix}/{any}` to `{CHATWOOT_BASE_URL}/{any}` with the server-side API token; the query\nstring and (for non-GET requests) the body are forwarded unchanged, and Chatwoot's status and body are\nreturned unchanged. Only paths under `api/v1/accounts/{CHATWOOT_ACCOUNT_ID}/` (or listed in\n`chatwoot.allowed_paths`) are bridged: other paths return 403, malformed paths 404.\nPermissions (`chatwoot.permissions`): GET `Chatwoot.Resources.View`; POST to\n`api/v1/accounts/{account}/conversations/{id}/messages` `Chatwoot.Messages.Send`; every other write\n`Chatwoot.Resources.Edit`.\n\nRequires permission: `Chatwoot.Resources.Edit`.",
+                "operationId": "eSolution.chatwoot.chatwootBridge.handle_3",
+                "parameters": [
+                    {
+                        "description": "Chatwoot API path, e.g. `api/v1/accounts/1/conversations`.",
+                        "example": "api/v1/accounts/1/conversations",
+                        "in": "path",
+                        "name": "any",
+                        "required": true,
+                        "schema": {
+                            "type": "string"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "additionalProperties": {},
+                                    "type": "object"
+                                }
+                            }
+                        },
+                        "description": "Chatwoot response body, passed through with Chatwoot's status code."
+                    },
+                    "401": {
+                        "$ref": "#/components/responses/AuthenticationException"
+                    },
+                    "403": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "properties": {
+                                        "message": {
+                                            "type": "string"
+                                        }
+                                    },
+                                    "required": [
+                                        "message"
+                                    ],
+                                    "type": "object"
+                                }
+                            }
+                        },
+                        "description": "Permission denied, or path outside the configured account / `allowed_paths`."
+                    },
+                    "404": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "properties": {
+                                        "message": {
+                                            "type": "string"
+                                        }
+                                    },
+                                    "required": [
+                                        "message"
+                                    ],
+                                    "type": "object"
+                                }
+                            }
+                        },
+                        "description": "Malformed path (percent-encoding, dot or empty segments)."
+                    }
+                },
+                "summary": "Forward a request to the Chatwoot REST API",
+                "tags": [
+                    "ChatwootBridge"
+                ],
+                "x-permission": "Chatwoot.Resources.Edit"
+            },
+            "post": {
+                "description": "Bridges `{prefix}/{any}` to `{CHATWOOT_BASE_URL}/{any}` with the server-side API token; the query\nstring and (for non-GET requests) the body are forwarded unchanged, and Chatwoot's status and body are\nreturned unchanged. Only paths under `api/v1/accounts/{CHATWOOT_ACCOUNT_ID}/` (or listed in\n`chatwoot.allowed_paths`) are bridged: other paths return 403, malformed paths 404.\nPermissions (`chatwoot.permissions`): GET `Chatwoot.Resources.View`; POST to\n`api/v1/accounts/{account}/conversations/{id}/messages` `Chatwoot.Messages.Send`; every other write\n`Chatwoot.Resources.Edit`.\n\nRequires permission: `Chatwoot.Resources.Edit`.",
+                "operationId": "eSolution.chatwoot.chatwootBridge.handle_1",
+                "parameters": [
+                    {
+                        "description": "Chatwoot API path, e.g. `api/v1/accounts/1/conversations`.",
+                        "example": "api/v1/accounts/1/conversations",
+                        "in": "path",
+                        "name": "any",
+                        "required": true,
+                        "schema": {
+                            "type": "string"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "additionalProperties": {},
+                                    "type": "object"
+                                }
+                            }
+                        },
+                        "description": "Chatwoot response body, passed through with Chatwoot's status code."
+                    },
+                    "401": {
+                        "$ref": "#/components/responses/AuthenticationException"
+                    },
+                    "403": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "properties": {
+                                        "message": {
+                                            "type": "string"
+                                        }
+                                    },
+                                    "required": [
+                                        "message"
+                                    ],
+                                    "type": "object"
+                                }
+                            }
+                        },
+                        "description": "Permission denied, or path outside the configured account / `allowed_paths`."
+                    },
+                    "404": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "properties": {
+                                        "message": {
+                                            "type": "string"
+                                        }
+                                    },
+                                    "required": [
+                                        "message"
+                                    ],
+                                    "type": "object"
+                                }
+                            }
+                        },
+                        "description": "Malformed path (percent-encoding, dot or empty segments)."
+                    }
+                },
+                "summary": "Forward a request to the Chatwoot REST API",
+                "tags": [
+                    "ChatwootBridge"
+                ],
+                "x-permission": "Chatwoot.Resources.Edit"
+            },
+            "put": {
+                "description": "Bridges `{prefix}/{any}` to `{CHATWOOT_BASE_URL}/{any}` with the server-side API token; the query\nstring and (for non-GET requests) the body are forwarded unchanged, and Chatwoot's status and body are\nreturned unchanged. Only paths under `api/v1/accounts/{CHATWOOT_ACCOUNT_ID}/` (or listed in\n`chatwoot.allowed_paths`) are bridged: other paths return 403, malformed paths 404.\nPermissions (`chatwoot.permissions`): GET `Chatwoot.Resources.View`; POST to\n`api/v1/accounts/{account}/conversations/{id}/messages` `Chatwoot.Messages.Send`; every other write\n`Chatwoot.Resources.Edit`.\n\nRequires permission: `Chatwoot.Resources.Edit`.",
+                "operationId": "eSolution.chatwoot.chatwootBridge.handle_2",
+                "parameters": [
+                    {
+                        "description": "Chatwoot API path, e.g. `api/v1/accounts/1/conversations`.",
+                        "example": "api/v1/accounts/1/conversations",
+                        "in": "path",
+                        "name": "any",
+                        "required": true,
+                        "schema": {
+                            "type": "string"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "additionalProperties": {},
+                                    "type": "object"
+                                }
+                            }
+                        },
+                        "description": "Chatwoot response body, passed through with Chatwoot's status code."
+                    },
+                    "401": {
+                        "$ref": "#/components/responses/AuthenticationException"
+                    },
+                    "403": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "properties": {
+                                        "message": {
+                                            "type": "string"
+                                        }
+                                    },
+                                    "required": [
+                                        "message"
+                                    ],
+                                    "type": "object"
+                                }
+                            }
+                        },
+                        "description": "Permission denied, or path outside the configured account / `allowed_paths`."
+                    },
+                    "404": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "properties": {
+                                        "message": {
+                                            "type": "string"
+                                        }
+                                    },
+                                    "required": [
+                                        "message"
+                                    ],
+                                    "type": "object"
+                                }
+                            }
+                        },
+                        "description": "Malformed path (percent-encoding, dot or empty segments)."
+                    }
+                },
+                "summary": "Forward a request to the Chatwoot REST API",
+                "tags": [
+                    "ChatwootBridge"
+                ],
+                "x-permission": "Chatwoot.Resources.Edit"
+            }
+        }
+    },
+    "security": [
+        {
+            "bearerAuth": []
+        }
+    ]
+}

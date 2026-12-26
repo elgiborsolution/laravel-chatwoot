@@ -11,9 +11,5 @@
 - [README](https://github.com/elgiborsolution/laravel-chatwoot/blob/main/README.md): install, config, routes, security notes, upgrading
 - [AGENTS.md](https://github.com/elgiborsolution/laravel-chatwoot/blob/main/AGENTS.md): concise reference for developers and AI agents
 - [CHANGELOG](https://github.com/elgiborsolution/laravel-chatwoot/blob/main/CHANGELOG.md): release history
+- [OpenAPI](https://github.com/elgiborsolution/laravel-chatwoot/blob/main/docs/openapi.json): OpenAPI 3.1 spec of every route with request/response schemas and required permission (`x-permission`)
 - [config/chatwoot.php](https://github.com/elgiborsolution/laravel-chatwoot/blob/main/config/chatwoot.php): all config keys
-
-## Optional
-
-- [Postman collection](https://github.com/elgiborsolution/laravel-chatwoot/blob/main/postman/chatwoot_api.postman_collection.json)
-- [Postman collection (full)](https://github.com/elgiborsolution/laravel-chatwoot/blob/main/postman/chatwoot_api_full.postman_collection.json)

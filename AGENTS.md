@@ -29,7 +29,7 @@ php artisan migrate
 - `ESolution\Chatwoot\Models\ChatwootConfig` (table `chatwoot_configs`, `key` unique, `value` with `encrypted` cast).
 - No facade, no artisan commands.
 
-Routes (one catch-all, `Route::any('{prefix}/{any}')`, middleware `chatwoot.middleware`):
+Routes (one catch-all, `Route::any('{prefix}/{any}')`, middleware `chatwoot.middleware`; OpenAPI spec: `docs/openapi.json`):
 
 | Method | Path | Ability (config key) | Purpose |
 |---|---|---|---|
@@ -102,8 +102,9 @@ For `config_source = database`, set `app.key` and run the package migrations (se
 
 - `composer install`, then `composer test` (PHPUnit + Orchestra Testbench),
   `composer validate --strict`, `composer audit`.
+- `composer openapi` regenerates `docs/openapi.json` (dedoc/scramble via Testbench, `tools/openapi.php`); `composer openapi:check` fails if it is stale (CI, PHP 8.4/Laravel 13 cell). Rerun after changing routes, controllers, validation rules or models.
 - Tests: `tests/Feature/BridgeApiTest.php` (bridge, auth, path/account rules), `tests/Unit/` (config + encrypt migration).
 - CI (`.github/workflows/ci.yml`): PHP 8.3 / Laravel 12 (testbench ^10) and PHP 8.4 / Laravel 13 (testbench ^11);
-  runs validate, audit, test.
+  runs validate, audit, test (plus `composer openapi:check` on PHP 8.4 / Laravel 13).
 - Versioning: SemVer, tags without prefix (`2.0.0`). Every change gets a CHANGELOG.md entry (Keep a Changelog);
   breaking changes → next major plus an "Upgrading" note in README.
