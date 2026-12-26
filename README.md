@@ -8,7 +8,7 @@ Laravel API bridge to chatwoot engine with matching paths and responses.
 composer require elgibor-solution/laravel-chatwoot
 ```
 
-Requires PHP 8.3+, Laravel 12 or 13 and `elgibor-solution/laravel-support` ^1.0 (installed as a dependency).
+Requires PHP 8.3+, Laravel 12 or 13 and `elgibor-solution/laravel-support` ^1.1 (installed as a dependency).
 The service provider is auto-discovered. Run the installer (publishes `config/chatwoot.php`, add
 `--database-config` to also publish the `chatwoot_configs` migration, `--force` to overwrite):
 

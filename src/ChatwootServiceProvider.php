@@ -16,6 +16,9 @@ class ChatwootServiceProvider extends ServiceProvider
     public function register(): void
     {
         $this->mergeConfigFrom(__DIR__ . '/../config/chatwoot.php', 'chatwoot');
+
+        // Stale config only warns while our own install command runs; everything else throws.
+        LegacyConfig::installCommand('chatwoot', 'chatwoot:install');
     }
 
     /**

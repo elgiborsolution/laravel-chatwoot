@@ -16,7 +16,7 @@ php artisan migrate                              # only if CHATWOOT_CONFIG_SOURC
   `accounts/{id}` path returns 403). Optional: `CHATWOOT_PREFIX` (default `chatwoot`),
   `CHATWOOT_CONFIG_SOURCE` (`env`|`database`), `CHATWOOT_TIMEOUT` (15), `CHATWOOT_CONNECT_TIMEOUT` (5).
 - Provider `ESolution\Chatwoot\ChatwootServiceProvider` is auto-discovered. Requires PHP ^8.3, Laravel 12/13 and
-  `elgibor-solution/laravel-support` ^1.0 (its provider is auto-discovered too).
+  `elgibor-solution/laravel-support` ^1.1 (its provider is auto-discovered too).
 
 ## Public API
 

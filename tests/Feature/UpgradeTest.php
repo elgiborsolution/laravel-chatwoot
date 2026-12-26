@@ -158,4 +158,21 @@ class UpgradeTest extends TestCase
             File::delete(config_path('chatwoot.php'));
         }
     }
+
+    public function test_only_this_packages_install_command_warns(): void
+    {
+        config(['chatwoot.prefix' => 'cw']);
+
+        foreach (['passport:install', 'botpress:install', 'migrate'] as $command) {
+            try {
+                $this->bootProviderAgain(console: true, command: $command);
+                $this->fail("expected LegacyConfigException in {$command}");
+            } catch (LegacyConfigException) {
+            }
+        }
+
+        Log::spy();
+        $this->bootProviderAgain(console: true, command: 'chatwoot:install');
+        Log::shouldHaveReceived('warning')->once();
+    }
 }
