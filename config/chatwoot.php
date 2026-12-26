@@ -47,7 +47,7 @@ return [
     /**
      * Abilities checked (Gate) before a request is forwarded.
      * Set an entry to null to skip that check.
-     *  - view:         GET/HEAD requests
+     *  - view:         GET/HEAD/OPTIONS requests
      *  - send_message: POST to a .../messages endpoint
      *  - edit:         every other write (POST/PUT/PATCH/DELETE)
      */

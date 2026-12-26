@@ -8,6 +8,18 @@ Laravel API bridge to chatwoot engine with matching paths and responses.
 composer require elgibor-solution/laravel-chatwoot
 ```
 
+The service provider is auto-discovered. Set at least `CHATWOOT_BASE_URL`, `CHATWOOT_API_TOKEN` and
+`CHATWOOT_ACCOUNT_ID` (see below), then create the permissions (see [Routes and permissions](#routes-and-permissions)).
+
+Publish tags:
+
+| Tag | Publishes |
+|-----|-----------|
+| `chatwoot-config` | `config/chatwoot.php` |
+| `chatwoot-migrations` | `database/migrations/*` (only needed for `CHATWOOT_CONFIG_SOURCE=database`) |
+
+Migrations are **not** auto-loaded: publish them before `php artisan migrate`.
+
 ## Configuration
 
 Publish the configuration file:
@@ -41,11 +53,16 @@ Set a permission to `null` to skip that check.
 ### Database Configuration
 
 If you need to load config from the database, set `CHATWOOT_CONFIG_SOURCE=database`.
-Run the migration first:
+Publish and run the migrations first:
 
 ```bash
+php artisan vendor:publish --tag="chatwoot-migrations"
 php artisan migrate
 ```
+
+Rows in `chatwoot_configs` (`key` = a config key such as `base_url`, `api_token`, `account_id`) override
+`config('chatwoot.*')`. Write them with `ChatwootConfig::set()` (see [PHP API](#php-api)); values are cached for
+one hour and `set()` clears the cached entry.
 
 ## Routes and permissions
 
@@ -68,6 +85,50 @@ php artisan authentication:sync-permissions Chatwoot.Resources.View Chatwoot.Mes
 ```
 
 Apps without laravel-authentication must define Gates with these names.
+
+## Usage
+
+With the default prefix, a request from your frontend or API client such as
+
+```http
+GET /chatwoot/api/v1/accounts/1/conversations?status=open
+Authorization: Bearer <your app's api token>
+```
+
+is forwarded to `GET {CHATWOOT_BASE_URL}/api/v1/accounts/1/conversations?status=open` with the server's
+`api_access_token`. Chatwoot's status code, body and headers (minus hop-by-hop headers and `Set-Cookie`) are returned.
+Non-GET requests forward the request body as JSON. Send a message:
+
+```http
+POST /chatwoot/api/v1/accounts/1/conversations/42/messages
+Content-Type: application/json
+
+{"content": "Hello", "message_type": "outgoing"}
+```
+
+## PHP API
+
+Use these to call Chatwoot from your own code (they skip the route's path and permission checks, so
+validate input yourself):
+
+```php
+use ESolution\Chatwoot\Services\ChatwootBridgeService;
+use ESolution\Chatwoot\Services\ChatwootConfig;
+
+// forward(string $method, string $path, array $payload = [], array $headers = []): Illuminate\Http\Client\Response
+$response = app(ChatwootBridgeService::class)->forward('GET', 'api/v1/accounts/1/contacts?page=1');
+$contacts = $response->json();
+
+ChatwootConfig::set('api_token', 'new-token');   // database source only; stored encrypted
+$baseUrl = ChatwootConfig::get('base_url');       // database row if present, else config
+```
+
+`forward()` throws the HTTP client's exception on connection errors (it logs method and path only) and
+never retries. There is no facade.
+
+## Events
+
+None. The package fires no events and has no Chatwoot webhook endpoint.
 
 ## Security notes
 
@@ -110,9 +171,33 @@ Apps without laravel-authentication must define Gates with these names.
 
 ## Testing
 
+### In your app
+
+There is no fake. Use `Http::fake` for your Chatwoot host and grant the abilities in the test:
+
+```php
+use Illuminate\Support\Facades\Gate;
+use Illuminate\Support\Facades\Http;
+
+Http::fake(['https://app.chatwoot.com/api/v1/accounts/1/*' => Http::response(['payload' => []], 200)]);
+Gate::before(fn ($user, $ability) => str_starts_with($ability, 'Chatwoot.') ? true : null);
+config(['chatwoot.account_id' => '1', 'chatwoot.api_token' => 'test-token']);
+
+$this->actingAs($user, 'api')
+    ->getJson('/chatwoot/api/v1/accounts/1/contacts')
+    ->assertOk();
+
+Http::assertSent(fn ($request) => $request->header('api_access_token')[0] === 'test-token');
+```
+
+### This package
+
 ```bash
 composer test
 ```
+
+Tests use Orchestra Testbench and PHPUnit (`tests/Feature`, `tests/Unit`). CI runs PHP 8.3 / Laravel 12 and
+PHP 8.4 / Laravel 13.
 
 ## Postman Collection
 

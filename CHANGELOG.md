@@ -2,6 +2,16 @@
 
 All notable changes to this project are documented here. Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
+## [2.0.1] - 2026-12-26
+
+### Added
+- `AGENTS.md`, `CLAUDE.md` and `llms.txt`: concise package reference for developers and AI agents.
+
+### Changed
+- README: publish tags, usage examples, PHP API (`ChatwootBridgeService`, `ChatwootConfig`), events (none),
+  and how to test app code with `Http::fake`.
+- `config/chatwoot.php`: `permissions.view` comment now says GET/HEAD/OPTIONS (matches the controller).
+
 ## [2.0.0] - 2026-12-25
 
 ### Security
