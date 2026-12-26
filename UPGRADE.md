@@ -18,7 +18,7 @@ The bridge route settings moved into one `routes` block (same defaults: same URL
 +],
 ```
 
-`CHATWOOT_PREFIX` is unchanged. Customized removed keys (`prefix` other than `chatwoot`, `middleware` other than
+`CHATWOOT_PREFIX` is unchanged. Customized removed keys (`prefix` different from `routes.prefix`, which reads the same `CHATWOOT_PREFIX`; `middleware` other than
 `['api', 'auth:api']`) throw `LegacyConfigException` until they are moved: on HTTP requests, in queue workers,
 `route:cache`/`optimize`/`config:cache` and `migrate`. Only maintenance commands (`package:discover`,
 `vendor:publish`, `config:clear`, `cache:clear`, `optimize:clear`, `route:clear`, `about`, `list`, `help`,

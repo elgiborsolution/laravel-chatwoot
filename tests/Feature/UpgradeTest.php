@@ -51,6 +51,15 @@ class UpgradeTest extends TestCase
         $this->addToAssertionCount(1);
     }
 
+    public function test_untouched_published_2x_config_with_env_prefix_is_inert(): void
+    {
+        // A 2.x published file has 'prefix' => env('CHATWOOT_PREFIX', 'chatwoot'); the 3.0 routes.prefix reads the same env.
+        config(['chatwoot.prefix' => 'support', 'chatwoot.middleware' => ['api', 'auth:api'], 'chatwoot.routes.prefix' => 'support']);
+
+        $this->bootProviderAgain(console: false);
+        $this->assertContains('support/{any}', $this->uris());
+    }
+
     public function test_customized_removed_keys_fail_except_in_maintenance_commands(): void
     {
         config(['chatwoot.prefix' => 'cw', 'chatwoot.middleware' => ['api', 'auth:sanctum']]);

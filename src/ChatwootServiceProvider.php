@@ -25,7 +25,8 @@ class ChatwootServiceProvider extends ServiceProvider
     {
         // Removed in 3.0 (UPGRADE.md): customized values fail loudly; maintenance commands only warn.
         LegacyConfig::assertAbsent('elgibor-solution/laravel-chatwoot', 'chatwoot', [
-            'prefix' => ['moved to routes.prefix (env CHATWOOT_PREFIX unchanged)', 'chatwoot'],
+            // 2.x shipped env('CHATWOOT_PREFIX', 'chatwoot'): an untouched published file equals the resolved routes.prefix.
+            'prefix' => ['moved to routes.prefix (env CHATWOOT_PREFIX unchanged)', config('chatwoot.routes.prefix')],
             'middleware' => ['moved to routes.middleware', ['api', 'auth:api']],
         ]);
 
