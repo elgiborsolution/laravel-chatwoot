@@ -100,7 +100,7 @@ For `config_source = database`, set `app.key` and run the package migrations (se
 
 ## Working on this repo
 
-- PHP/composer only via `~/work/tools/xphp` (see org standards). `composer test` (PHPUnit + Orchestra Testbench),
+- `composer install`, then `composer test` (PHPUnit + Orchestra Testbench),
   `composer validate --strict`, `composer audit`.
 - Tests: `tests/Feature/BridgeApiTest.php` (bridge, auth, path/account rules), `tests/Unit/` (config + encrypt migration).
 - CI (`.github/workflows/ci.yml`): PHP 8.3 / Laravel 12 (testbench ^10) and PHP 8.4 / Laravel 13 (testbench ^11);
